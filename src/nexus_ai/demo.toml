@@ -1,0 +1,22 @@
+# Synthetic priors and prices. These providers perform no LLM inference.
+[[routes]]
+name = "swift"
+backend = "demo"
+model = "rules-small"
+input_per_m = 0.25
+output_per_m = 1.0
+latency_ms = 80
+context_tokens = 128
+memories = 1
+quality = {general=0.76, math=0.90, lookup=0.68, code=0.48}
+
+[[routes]]
+name = "atlas"
+backend = "demo"
+model = "rules-large"
+input_per_m = 2.0
+output_per_m = 6.0
+latency_ms = 500
+context_tokens = 1024
+memories = 5
+quality = {general=0.88, math=0.95, lookup=0.91, code=0.89}
