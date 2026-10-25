@@ -1,0 +1,24 @@
+# The same local checkpoint with two different retrieval budgets. Priors are illustrative.
+[[routes]]
+name="small"
+model="smol"
+backend="forge"
+window=8192
+context_tokens=128
+memories=1
+input_per_m=0
+output_per_m=0
+latency_ms=600
+quality={general=0.76,lookup=0.70}
+
+[[routes]]
+name="expanded"
+model="smol"
+backend="forge"
+window=8192
+context_tokens=2048
+memories=6
+input_per_m=0
+output_per_m=0
+latency_ms=950
+quality={general=0.80,lookup=0.80}

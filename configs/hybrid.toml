@@ -1,0 +1,21 @@
+# Replace the example model IDs, prices and scores before enabling.
+[[routes]]
+name="edge"
+model="your-local-model"
+backend="local"
+url="http://127.0.0.1:8080/v1"
+input_per_m=0
+output_per_m=0
+latency_ms=350
+quality={general=0.78,code=0.50}
+
+[[routes]]
+name="remote"
+model="your-cloud-model"
+backend="cloud"
+url="https://api.openai.com/v1"
+key_env="UPSTREAM_API_KEY"
+input_per_m=1
+output_per_m=5
+latency_ms=800
+quality={general=0.86,code=0.92}
