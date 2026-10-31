@@ -1,0 +1,10 @@
+syntax = "proto3";
+package nexus.v1;
+import "google/protobuf/wrappers.proto";
+
+// StringValue.value contains UTF-8 JSON, identical to the HTTP body.
+// Send authorization: Bearer ... as gRPC metadata.
+service Gateway {
+  rpc Plan(google.protobuf.StringValue) returns (google.protobuf.StringValue);
+  rpc Chat(google.protobuf.StringValue) returns (google.protobuf.StringValue);
+}
