@@ -1,4 +1,4 @@
-# The same local checkpoint with two different retrieval budgets. Priors are illustrative.
+# The same local checkpoint with three different retrieval budgets. Priors are illustrative.
 [[routes]]
 name="small"
 model="smol"
@@ -22,3 +22,15 @@ input_per_m=0
 output_per_m=0
 latency_ms=950
 quality={general=0.80,lookup=0.80}
+
+[[routes]]
+name="bare"
+model="smol"
+backend="forge"
+window=8192
+context_tokens=0
+memories=0
+input_per_m=0
+output_per_m=0
+latency_ms=400
+quality={general=0.72,lookup=0.1}

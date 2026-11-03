@@ -1,0 +1,65 @@
+{
+  "routes": [
+    {
+      "name": "small",
+      "backend": "forge",
+      "model": "smol",
+      "url": null,
+      "key_env": null,
+      "window": 8192,
+      "context_tokens": 128,
+      "memories": 1,
+      "input_per_m": 0.0,
+      "output_per_m": 0.0,
+      "latency_ms": 316,
+      "quality": {
+        "general": 0.0,
+        "lookup": 0.5699064013154177,
+        "math": 0.7167073163197013,
+        "code": 0.0
+      }
+    },
+    {
+      "name": "expanded",
+      "backend": "forge",
+      "model": "smol",
+      "url": null,
+      "key_env": null,
+      "window": 8192,
+      "context_tokens": 2048,
+      "memories": 6,
+      "input_per_m": 0.0,
+      "output_per_m": 0.0,
+      "latency_ms": 401,
+      "quality": {
+        "general": 0.0,
+        "lookup": 0.5699064013154177,
+        "math": 0.5699064013154177,
+        "code": 0.0
+      }
+    },
+    {
+      "name": "bare",
+      "backend": "forge",
+      "model": "smol",
+      "url": null,
+      "key_env": null,
+      "window": 8192,
+      "context_tokens": 0,
+      "memories": 0,
+      "input_per_m": 0.0,
+      "output_per_m": 0.0,
+      "latency_ms": 227,
+      "quality": {
+        "general": 0.0,
+        "lookup": 0.0,
+        "math": 0.6397666856325172,
+        "code": 0.0
+      }
+    }
+  ],
+  "latency_usd_per_s": 0.0001,
+  "cache_ttl": 120,
+  "semantic_threshold": 0.97,
+  "timeout_s": 60.0
+}

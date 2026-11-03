@@ -1,0 +1,88 @@
+{
+  "small": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 31,
+    "strict": 0,
+    "tokens": 6034,
+    "median_ms": 312.44,
+    "routes": {
+      "small": 32
+    }
+  },
+  "expanded": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 27,
+    "strict": 0,
+    "tokens": 9746,
+    "median_ms": 399.7,
+    "routes": {
+      "expanded": 32
+    }
+  },
+  "bare": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 15,
+    "strict": 0,
+    "tokens": 1781,
+    "median_ms": 218.3,
+    "routes": {
+      "bare": 32
+    }
+  },
+  "floor-0": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 15,
+    "strict": 0,
+    "tokens": 1781,
+    "median_ms": 218.3,
+    "routes": {
+      "bare": 32
+    }
+  },
+  "floor-0.25": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 31,
+    "strict": 0,
+    "tokens": 3911,
+    "median_ms": 262.8,
+    "routes": {
+      "small": 16,
+      "bare": 16
+    }
+  },
+  "floor-0.5": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 31,
+    "strict": 0,
+    "tokens": 3911,
+    "median_ms": 262.8,
+    "routes": {
+      "small": 16,
+      "bare": 16
+    }
+  },
+  "floor-0.75": {
+    "served": 0,
+    "rejected": 32,
+    "correct": 0,
+    "strict": 0,
+    "tokens": 0,
+    "median_ms": null,
+    "routes": {}
+  },
+  "floor-0.9": {
+    "served": 0,
+    "rejected": 32,
+    "correct": 0,
+    "strict": 0,
+    "tokens": 0,
+    "median_ms": null,
+    "routes": {}
+  }
+}

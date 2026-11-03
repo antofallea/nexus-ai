@@ -105,6 +105,8 @@ class Policy(Record):
 
     @classmethod
     def load(cls, path: str | None = None):
+        if path and Path(path).suffix == ".json":
+            return cls.model_validate_json(Path(path).read_text())
         return cls.model_validate(
             tomllib.loads(
                 (Path(path) if path else Path(__file__).with_name("demo.toml")).read_text()

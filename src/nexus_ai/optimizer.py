@@ -11,7 +11,9 @@ from .schema import Message, Options, Route, Task
 
 def classify(text: str) -> Task:
     if re.search(
-        r"\b(def|function|python|javascript|rust|sql|typescript|code|codice)\b|```", text, re.I
+        r"\b(def|function|python|javascript|rust|sql|typescript|write code|scrivi codice|debug|programming)\b|```",
+        text,
+        re.I,
     ):
         return "code"
     if re.search(r"\d\s*[-+*/×]\s*\d", text):

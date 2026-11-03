@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "lookup-0",
+    "split": "cal",
+    "route": "small",
+    "ms": 346.7,
+    "text": "The station code for Cairo is 4618.",
+    "prompt_tokens": 175,
+    "completion_tokens": 12,
+    "total_tokens": 187
+  },
+  {
+    "id": "lookup-0",
+    "split": "cal",
+    "route": "bare",
+    "ms": 248.666,
+    "text": "The station code for Cairo is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-0",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 427.829,
+    "text": "The station code for Cairo is 4618.",
+    "prompt_tokens": 287,
+    "completion_tokens": 12,
+    "total_tokens": 299
+  },
+  {
+    "id": "math-0",
+    "split": "cal",
+    "route": "small",
+    "ms": 264.566,
+    "text": "2 + 3 = 5",
+    "prompt_tokens": 175,
+    "completion_tokens": 8,
+    "total_tokens": 183
+  },
+  {
+    "id": "math-0",
+    "split": "cal",
+    "route": "bare",
+    "ms": 176.096,
+    "text": "2 + 3 = 5",
+    "prompt_tokens": 44,
+    "completion_tokens": 8,
+    "total_tokens": 52
+  },
+  {
+    "id": "math-0",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 346.581,
+    "text": "2 + 3 = 5",
+    "prompt_tokens": 287,
+    "completion_tokens": 8,
+    "total_tokens": 295
+  },
+  {
+    "id": "lookup-1",
+    "split": "cal",
+    "route": "bare",
+    "ms": 255.807,
+    "text": "The station code for Avalon is 123",
+    "prompt_tokens": 46,
+    "completion_tokens": 12,
+    "total_tokens": 58
+  },
+  {
+    "id": "lookup-1",
+    "split": "cal",
+    "route": "small",
+    "ms": 348.427,
+    "text": "The station code for Avalon is 273",
+    "prompt_tokens": 181,
+    "completion_tokens": 12,
+    "total_tokens": 193
+  },
+  {
+    "id": "lookup-1",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 437.262,
+    "text": "The station code for Avalon is 273",
+    "prompt_tokens": 297,
+    "completion_tokens": 12,
+    "total_tokens": 309
+  },
+  {
+    "id": "math-1",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 351.335,
+    "text": "3 + 3 = 6",
+    "prompt_tokens": 295,
+    "completion_tokens": 8,
+    "total_tokens": 303
+  },
+  {
+    "id": "math-1",
+    "split": "cal",
+    "route": "bare",
+    "ms": 176.331,
+    "text": "3 + 3 = 6",
+    "prompt_tokens": 44,
+    "completion_tokens": 8,
+    "total_tokens": 52
+  },
+  {
+    "id": "math-1",
+    "split": "cal",
+    "route": "small",
+    "ms": 270.972,
+    "text": "3 + 3 = 6",
+    "prompt_tokens": 177,
+    "completion_tokens": 8,
+    "total_tokens": 185
+  },
+  {
+    "id": "lookup-2",
+    "split": "cal",
+    "route": "bare",
+    "ms": 256.01,
+    "text": "The station code for Kyoto is 12345",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-2",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 442.423,
+    "text": "The station code for Kyoto is 8137.",
+    "prompt_tokens": 291,
+    "completion_tokens": 12,
+    "total_tokens": 303
+  },
+  {
+    "id": "lookup-2",
+    "split": "cal",
+    "route": "small",
+    "ms": 340.914,
+    "text": "The station code for Kyoto is 8137.",
+    "prompt_tokens": 178,
+    "completion_tokens": 12,
+    "total_tokens": 190
+  },
+  {
+    "id": "math-2",
+    "split": "cal",
+    "route": "bare",
+    "ms": 185.48,
+    "text": "4 + 3 = 7",
+    "prompt_tokens": 44,
+    "completion_tokens": 8,
+    "total_tokens": 52
+  },
+  {
+    "id": "math-2",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 368.506,
+    "text": "4 + 3 = 7",
+    "prompt_tokens": 291,
+    "completion_tokens": 8,
+    "total_tokens": 299
+  },
+  {
+    "id": "math-2",
+    "split": "cal",
+    "route": "small",
+    "ms": 273.02,
+    "text": "4 + 3 = 7",
+    "prompt_tokens": 175,
+    "completion_tokens": 8,
+    "total_tokens": 183
+  },
+  {
+    "id": "lookup-3",
+    "split": "cal",
+    "route": "bare",
+    "ms": 275.016,
+    "text": "The station code for Madrid is 8000.",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-3",
+    "split": "cal",
+    "route": "small",
+    "ms": 382.631,
+    "text": "The station code for Madrid is 7583.",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-3",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 456.134,
+    "text": "The station code for Madrid is 7583.",
+    "prompt_tokens": 291,
+    "completion_tokens": 12,
+    "total_tokens": 303
+  },
+  {
+    "id": "math-3",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 358.863,
+    "text": "5 + 3 = 8",
+    "prompt_tokens": 291,
+    "completion_tokens": 8,
+    "total_tokens": 299
+  },
+  {
+    "id": "math-3",
+    "split": "cal",
+    "route": "small",
+    "ms": 312.307,
+    "text": "5 + 3 = 8.",
+    "prompt_tokens": 177,
+    "completion_tokens": 9,
+    "total_tokens": 186
+  },
+  {
+    "id": "math-3",
+    "split": "cal",
+    "route": "bare",
+    "ms": 191.338,
+    "text": "5 + 3 = 8",
+    "prompt_tokens": 44,
+    "completion_tokens": 8,
+    "total_tokens": 52
+  },
+  {
+    "id": "lookup-4",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 497.215,
+    "text": "The station code for Lisbon is 7779.",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-4",
+    "split": "cal",
+    "route": "small",
+    "ms": 386.243,
+    "text": "The station code for Lisbon is 7779.",
+    "prompt_tokens": 176,
+    "completion_tokens": 12,
+    "total_tokens": 188
+  },
+  {
+    "id": "lookup-4",
+    "split": "cal",
+    "route": "bare",
+    "ms": 294.693,
+    "text": "The station code for Lisbon is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "math-4",
+    "split": "cal",
+    "route": "small",
+    "ms": 293.385,
+    "text": "6 + 3 = 9",
+    "prompt_tokens": 177,
+    "completion_tokens": 8,
+    "total_tokens": 185
+  },
+  {
+    "id": "math-4",
+    "split": "cal",
+    "route": "bare",
+    "ms": 186.73,
+    "text": "6 + 3 = 9",
+    "prompt_tokens": 44,
+    "completion_tokens": 8,
+    "total_tokens": 52
+  },
+  {
+    "id": "math-4",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 383.163,
+    "text": "6 + 3 = 9",
+    "prompt_tokens": 293,
+    "completion_tokens": 8,
+    "total_tokens": 301
+  },
+  {
+    "id": "lookup-5",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 445.387,
+    "text": "The station code for Hanoi is 248",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-5",
+    "split": "cal",
+    "route": "bare",
+    "ms": 272.698,
+    "text": "The station code for Hanoi is 123",
+    "prompt_tokens": 46,
+    "completion_tokens": 12,
+    "total_tokens": 58
+  },
+  {
+    "id": "lookup-5",
+    "split": "cal",
+    "route": "small",
+    "ms": 354.81,
+    "text": "The station code for Hanoi is 248",
+    "prompt_tokens": 179,
+    "completion_tokens": 12,
+    "total_tokens": 191
+  },
+  {
+    "id": "math-5",
+    "split": "cal",
+    "route": "bare",
+    "ms": 234.205,
+    "text": "7 + 3 = 10",
+    "prompt_tokens": 44,
+    "completion_tokens": 9,
+    "total_tokens": 53
+  },
+  {
+    "id": "math-5",
+    "split": "cal",
+    "route": "small",
+    "ms": 302.133,
+    "text": "7 + 3 = 10",
+    "prompt_tokens": 177,
+    "completion_tokens": 9,
+    "total_tokens": 186
+  },
+  {
+    "id": "math-5",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 472.947,
+    "text": "To add 7 and 3, we simply add the",
+    "prompt_tokens": 291,
+    "completion_tokens": 12,
+    "total_tokens": 303
+  },
+  {
+    "id": "lookup-6",
+    "split": "cal",
+    "route": "bare",
+    "ms": 276.906,
+    "text": "The station code for Xian is 1234",
+    "prompt_tokens": 45,
+    "completion_tokens": 12,
+    "total_tokens": 57
+  },
+  {
+    "id": "lookup-6",
+    "split": "cal",
+    "route": "small",
+    "ms": 397.091,
+    "text": "The station code for Xian is 7962",
+    "prompt_tokens": 181,
+    "completion_tokens": 12,
+    "total_tokens": 193
+  },
+  {
+    "id": "lookup-6",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 522.02,
+    "text": "The station code for Xian is 7962",
+    "prompt_tokens": 295,
+    "completion_tokens": 12,
+    "total_tokens": 307
+  },
+  {
+    "id": "math-6",
+    "split": "cal",
+    "route": "small",
+    "ms": 389.249,
+    "text": "8 + 3 = 11.",
+    "prompt_tokens": 178,
+    "completion_tokens": 10,
+    "total_tokens": 188
+  },
+  {
+    "id": "math-6",
+    "split": "cal",
+    "route": "bare",
+    "ms": 219.353,
+    "text": "8 + 3 = 11",
+    "prompt_tokens": 44,
+    "completion_tokens": 9,
+    "total_tokens": 53
+  },
+  {
+    "id": "math-6",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 476.13,
+    "text": "8 + 3 = 11.",
+    "prompt_tokens": 294,
+    "completion_tokens": 10,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-7",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 613.659,
+    "text": "The station code for Avalon is 368",
+    "prompt_tokens": 298,
+    "completion_tokens": 12,
+    "total_tokens": 310
+  },
+  {
+    "id": "lookup-7",
+    "split": "cal",
+    "route": "small",
+    "ms": 360.874,
+    "text": "The station code for Avalon is 368",
+    "prompt_tokens": 183,
+    "completion_tokens": 12,
+    "total_tokens": 195
+  },
+  {
+    "id": "lookup-7",
+    "split": "cal",
+    "route": "bare",
+    "ms": 265.607,
+    "text": "The station code for Avalon is 123",
+    "prompt_tokens": 46,
+    "completion_tokens": 12,
+    "total_tokens": 58
+  },
+  {
+    "id": "math-7",
+    "split": "cal",
+    "route": "bare",
+    "ms": 194.754,
+    "text": "9 + 3 = 12",
+    "prompt_tokens": 44,
+    "completion_tokens": 9,
+    "total_tokens": 53
+  },
+  {
+    "id": "math-7",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 438.548,
+    "text": "9 + 3 = 12.",
+    "prompt_tokens": 296,
+    "completion_tokens": 10,
+    "total_tokens": 306
+  },
+  {
+    "id": "math-7",
+    "split": "cal",
+    "route": "small",
+    "ms": 318.301,
+    "text": "9 + 3 = 12",
+    "prompt_tokens": 178,
+    "completion_tokens": 9,
+    "total_tokens": 187
+  },
+  {
+    "id": "lookup-8",
+    "split": "cal",
+    "route": "bare",
+    "ms": 239.243,
+    "text": "The station code for Oslo is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-8",
+    "split": "cal",
+    "route": "small",
+    "ms": 330.867,
+    "text": "The station code for Oslo is 1934.",
+    "prompt_tokens": 176,
+    "completion_tokens": 12,
+    "total_tokens": 188
+  },
+  {
+    "id": "lookup-8",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 420.783,
+    "text": "The station code for Oslo is 1934.",
+    "prompt_tokens": 291,
+    "completion_tokens": 12,
+    "total_tokens": 303
+  },
+  {
+    "id": "math-8",
+    "split": "cal",
+    "route": "bare",
+    "ms": 195.046,
+    "text": "10 + 3 = 13",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-8",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 367.51,
+    "text": "10 + 3 = 13",
+    "prompt_tokens": 292,
+    "completion_tokens": 10,
+    "total_tokens": 302
+  },
+  {
+    "id": "math-8",
+    "split": "cal",
+    "route": "small",
+    "ms": 282.91,
+    "text": "10 + 3 = 13",
+    "prompt_tokens": 177,
+    "completion_tokens": 10,
+    "total_tokens": 187
+  },
+  {
+    "id": "lookup-9",
+    "split": "cal",
+    "route": "bare",
+    "ms": 227.135,
+    "text": "The station code for Oslo is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-9",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 401.169,
+    "text": "The station code for Oslo is 8531.",
+    "prompt_tokens": 292,
+    "completion_tokens": 12,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-9",
+    "split": "cal",
+    "route": "small",
+    "ms": 315.115,
+    "text": "The station code for Oslo is 8531.",
+    "prompt_tokens": 176,
+    "completion_tokens": 12,
+    "total_tokens": 188
+  },
+  {
+    "id": "math-9",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 364.411,
+    "text": "11 + 3 = 14",
+    "prompt_tokens": 293,
+    "completion_tokens": 10,
+    "total_tokens": 303
+  },
+  {
+    "id": "math-9",
+    "split": "cal",
+    "route": "small",
+    "ms": 291.435,
+    "text": "11 + 3 = 14",
+    "prompt_tokens": 177,
+    "completion_tokens": 10,
+    "total_tokens": 187
+  },
+  {
+    "id": "math-9",
+    "split": "cal",
+    "route": "bare",
+    "ms": 197.406,
+    "text": "11 + 3 = 14",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "lookup-10",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 424.559,
+    "text": "The station code for Utrecht is 1035",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-10",
+    "split": "cal",
+    "route": "small",
+    "ms": 320.565,
+    "text": "The station code for Utrecht is 1035",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-10",
+    "split": "cal",
+    "route": "bare",
+    "ms": 230.163,
+    "text": "The station code for Utrecht is 0000",
+    "prompt_tokens": 45,
+    "completion_tokens": 12,
+    "total_tokens": 57
+  },
+  {
+    "id": "math-10",
+    "split": "cal",
+    "route": "bare",
+    "ms": 194.156,
+    "text": "12 + 3 = 15",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-10",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 363.23,
+    "text": "12 + 3 = 15",
+    "prompt_tokens": 293,
+    "completion_tokens": 10,
+    "total_tokens": 303
+  },
+  {
+    "id": "math-10",
+    "split": "cal",
+    "route": "small",
+    "ms": 283.149,
+    "text": "12 + 3 = 15",
+    "prompt_tokens": 179,
+    "completion_tokens": 10,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-11",
+    "split": "cal",
+    "route": "bare",
+    "ms": 227.285,
+    "text": "The station code for Kyoto is 12345",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-11",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 401.242,
+    "text": "The station code for Kyoto is 5899.",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-11",
+    "split": "cal",
+    "route": "small",
+    "ms": 319.298,
+    "text": "The station code for Kyoto is 5899.",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "math-11",
+    "split": "cal",
+    "route": "bare",
+    "ms": 197.777,
+    "text": "13 + 3 = 16",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-11",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 365.517,
+    "text": "13 + 3 = 16",
+    "prompt_tokens": 294,
+    "completion_tokens": 10,
+    "total_tokens": 304
+  },
+  {
+    "id": "math-11",
+    "split": "cal",
+    "route": "small",
+    "ms": 280.968,
+    "text": "13 + 3 = 16",
+    "prompt_tokens": 178,
+    "completion_tokens": 10,
+    "total_tokens": 188
+  },
+  {
+    "id": "lookup-12",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 405.329,
+    "text": "The station code for Jaipur is 1968",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-12",
+    "split": "cal",
+    "route": "small",
+    "ms": 333.856,
+    "text": "The station code for Jaipur is 1968",
+    "prompt_tokens": 176,
+    "completion_tokens": 12,
+    "total_tokens": 188
+  },
+  {
+    "id": "lookup-12",
+    "split": "cal",
+    "route": "bare",
+    "ms": 242.962,
+    "text": "The station code for Jaipur is 1234",
+    "prompt_tokens": 45,
+    "completion_tokens": 12,
+    "total_tokens": 57
+  },
+  {
+    "id": "math-12",
+    "split": "cal",
+    "route": "bare",
+    "ms": 203.398,
+    "text": "14 + 3 = 17",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-12",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 393.404,
+    "text": "14 + 3 = 17",
+    "prompt_tokens": 293,
+    "completion_tokens": 10,
+    "total_tokens": 303
+  },
+  {
+    "id": "math-12",
+    "split": "cal",
+    "route": "small",
+    "ms": 292.713,
+    "text": "14 + 3 = 17",
+    "prompt_tokens": 179,
+    "completion_tokens": 10,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-13",
+    "split": "cal",
+    "route": "bare",
+    "ms": 259.816,
+    "text": "The station code for Kyoto is 12345",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-13",
+    "split": "cal",
+    "route": "small",
+    "ms": 314.939,
+    "text": "The station code for Kyoto is 9742.",
+    "prompt_tokens": 176,
+    "completion_tokens": 12,
+    "total_tokens": 188
+  },
+  {
+    "id": "lookup-13",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 400.633,
+    "text": "The station code for Kyoto is 9742.",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "math-13",
+    "split": "cal",
+    "route": "bare",
+    "ms": 210.269,
+    "text": "15 + 3 = 28.",
+    "prompt_tokens": 45,
+    "completion_tokens": 11,
+    "total_tokens": 56
+  },
+  {
+    "id": "math-13",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 383.104,
+    "text": "15 + 3 = 28.",
+    "prompt_tokens": 294,
+    "completion_tokens": 11,
+    "total_tokens": 305
+  },
+  {
+    "id": "math-13",
+    "split": "cal",
+    "route": "small",
+    "ms": 280.604,
+    "text": "15 + 3 = 18",
+    "prompt_tokens": 177,
+    "completion_tokens": 10,
+    "total_tokens": 187
+  },
+  {
+    "id": "lookup-14",
+    "split": "cal",
+    "route": "small",
+    "ms": 324.198,
+    "text": "The station code for Cairo is 8218.",
+    "prompt_tokens": 178,
+    "completion_tokens": 12,
+    "total_tokens": 190
+  },
+  {
+    "id": "lookup-14",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 402.562,
+    "text": "The station code for Cairo is 8218.",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-14",
+    "split": "cal",
+    "route": "bare",
+    "ms": 232.459,
+    "text": "The station code for Cairo is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "math-14",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 364.74,
+    "text": "16 + 3 = 29",
+    "prompt_tokens": 294,
+    "completion_tokens": 10,
+    "total_tokens": 304
+  },
+  {
+    "id": "math-14",
+    "split": "cal",
+    "route": "bare",
+    "ms": 196.416,
+    "text": "16 + 3 = 29",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-14",
+    "split": "cal",
+    "route": "small",
+    "ms": 283.025,
+    "text": "16 + 3 = 29",
+    "prompt_tokens": 179,
+    "completion_tokens": 10,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-15",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 398.353,
+    "text": "The station code for York is 5295.",
+    "prompt_tokens": 292,
+    "completion_tokens": 12,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-15",
+    "split": "cal",
+    "route": "bare",
+    "ms": 227.296,
+    "text": "The station code for York is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-15",
+    "split": "cal",
+    "route": "small",
+    "ms": 316.402,
+    "text": "The station code for York is 5295.",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "math-15",
+    "split": "cal",
+    "route": "expanded",
+    "ms": 396.538,
+    "text": "17 + 3 = 20.",
+    "prompt_tokens": 293,
+    "completion_tokens": 11,
+    "total_tokens": 304
+  },
+  {
+    "id": "math-15",
+    "split": "cal",
+    "route": "small",
+    "ms": 281.098,
+    "text": "17 + 3 = 20",
+    "prompt_tokens": 177,
+    "completion_tokens": 10,
+    "total_tokens": 187
+  },
+  {
+    "id": "math-15",
+    "split": "cal",
+    "route": "bare",
+    "ms": 195.776,
+    "text": "17 + 3 = 20",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "lookup-16",
+    "split": "test",
+    "route": "small",
+    "ms": 314.39,
+    "text": "The station code for Istanbul is 4012.",
+    "prompt_tokens": 176,
+    "completion_tokens": 12,
+    "total_tokens": 188
+  },
+  {
+    "id": "lookup-16",
+    "split": "test",
+    "route": "expanded",
+    "ms": 397.228,
+    "text": "The station code for Istanbul is 4012.",
+    "prompt_tokens": 289,
+    "completion_tokens": 12,
+    "total_tokens": 301
+  },
+  {
+    "id": "lookup-16",
+    "split": "test",
+    "route": "bare",
+    "ms": 230.219,
+    "text": "The station code for Istanbul is 7800.",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "math-16",
+    "split": "test",
+    "route": "bare",
+    "ms": 194.897,
+    "text": "18 + 3 = 21",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-16",
+    "split": "test",
+    "route": "small",
+    "ms": 299.128,
+    "text": "18 + 3 = 21.",
+    "prompt_tokens": 177,
+    "completion_tokens": 11,
+    "total_tokens": 188
+  },
+  {
+    "id": "math-16",
+    "split": "test",
+    "route": "expanded",
+    "ms": 378.192,
+    "text": "18 + 3 = 21.",
+    "prompt_tokens": 290,
+    "completion_tokens": 11,
+    "total_tokens": 301
+  },
+  {
+    "id": "lookup-17",
+    "split": "test",
+    "route": "small",
+    "ms": 317.721,
+    "text": "The station code for Quito is 2404",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-17",
+    "split": "test",
+    "route": "bare",
+    "ms": 227.107,
+    "text": "Quito is code-named \"Quito\" and is",
+    "prompt_tokens": 45,
+    "completion_tokens": 12,
+    "total_tokens": 57
+  },
+  {
+    "id": "lookup-17",
+    "split": "test",
+    "route": "expanded",
+    "ms": 402.009,
+    "text": "The station code for Quito is 2404",
+    "prompt_tokens": 295,
+    "completion_tokens": 12,
+    "total_tokens": 307
+  },
+  {
+    "id": "math-17",
+    "split": "test",
+    "route": "expanded",
+    "ms": 385.853,
+    "text": "19 + 3 = 22.",
+    "prompt_tokens": 295,
+    "completion_tokens": 11,
+    "total_tokens": 306
+  },
+  {
+    "id": "math-17",
+    "split": "test",
+    "route": "small",
+    "ms": 299.465,
+    "text": "19 + 3 = 22.",
+    "prompt_tokens": 177,
+    "completion_tokens": 11,
+    "total_tokens": 188
+  },
+  {
+    "id": "math-17",
+    "split": "test",
+    "route": "bare",
+    "ms": 194.045,
+    "text": "19 + 3 = 22",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "lookup-18",
+    "split": "test",
+    "route": "bare",
+    "ms": 229.487,
+    "text": "The station code for Jaipur is 1234",
+    "prompt_tokens": 45,
+    "completion_tokens": 12,
+    "total_tokens": 57
+  },
+  {
+    "id": "lookup-18",
+    "split": "test",
+    "route": "expanded",
+    "ms": 398.423,
+    "text": "The station code for Jaipur is 4031",
+    "prompt_tokens": 291,
+    "completion_tokens": 12,
+    "total_tokens": 303
+  },
+  {
+    "id": "lookup-18",
+    "split": "test",
+    "route": "small",
+    "ms": 320.016,
+    "text": "The station code for Jaipur is 4031",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "math-18",
+    "split": "test",
+    "route": "bare",
+    "ms": 204.331,
+    "text": "20 + 3 = 23",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-18",
+    "split": "test",
+    "route": "expanded",
+    "ms": 384.304,
+    "text": "20 + 3 = 23.",
+    "prompt_tokens": 291,
+    "completion_tokens": 11,
+    "total_tokens": 302
+  },
+  {
+    "id": "math-18",
+    "split": "test",
+    "route": "small",
+    "ms": 279.988,
+    "text": "20 + 3 = 23",
+    "prompt_tokens": 176,
+    "completion_tokens": 10,
+    "total_tokens": 186
+  },
+  {
+    "id": "lookup-19",
+    "split": "test",
+    "route": "small",
+    "ms": 318.306,
+    "text": "The station code for Utrecht is 3902",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-19",
+    "split": "test",
+    "route": "bare",
+    "ms": 230.017,
+    "text": "The station code for Utrecht is 0000",
+    "prompt_tokens": 45,
+    "completion_tokens": 12,
+    "total_tokens": 57
+  },
+  {
+    "id": "lookup-19",
+    "split": "test",
+    "route": "expanded",
+    "ms": 403.26,
+    "text": "The station code for Utrecht is 3902",
+    "prompt_tokens": 294,
+    "completion_tokens": 12,
+    "total_tokens": 306
+  },
+  {
+    "id": "math-19",
+    "split": "test",
+    "route": "small",
+    "ms": 300.729,
+    "text": "21 + 3 = 24.",
+    "prompt_tokens": 177,
+    "completion_tokens": 11,
+    "total_tokens": 188
+  },
+  {
+    "id": "math-19",
+    "split": "test",
+    "route": "bare",
+    "ms": 199.653,
+    "text": "21 + 3 = 24",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-19",
+    "split": "test",
+    "route": "expanded",
+    "ms": 387.111,
+    "text": "21 + 3 = 24.",
+    "prompt_tokens": 294,
+    "completion_tokens": 11,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-20",
+    "split": "test",
+    "route": "expanded",
+    "ms": 402.085,
+    "text": "The station code for Oslo is 1570.",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-20",
+    "split": "test",
+    "route": "bare",
+    "ms": 234.47,
+    "text": "The station code for Oslo is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-20",
+    "split": "test",
+    "route": "small",
+    "ms": 315.112,
+    "text": "The station code for Oslo is 1570.",
+    "prompt_tokens": 176,
+    "completion_tokens": 12,
+    "total_tokens": 188
+  },
+  {
+    "id": "math-20",
+    "split": "test",
+    "route": "expanded",
+    "ms": 400.249,
+    "text": "To add 22 and 3, we simply add",
+    "prompt_tokens": 294,
+    "completion_tokens": 12,
+    "total_tokens": 306
+  },
+  {
+    "id": "math-20",
+    "split": "test",
+    "route": "bare",
+    "ms": 194.805,
+    "text": "22 + 3 = 25",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-20",
+    "split": "test",
+    "route": "small",
+    "ms": 283.172,
+    "text": "22 + 3 = 25",
+    "prompt_tokens": 178,
+    "completion_tokens": 10,
+    "total_tokens": 188
+  },
+  {
+    "id": "lookup-21",
+    "split": "test",
+    "route": "bare",
+    "ms": 230.232,
+    "text": "The station code for Lisbon is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-21",
+    "split": "test",
+    "route": "small",
+    "ms": 317.317,
+    "text": "The station code for Lisbon is 5922.",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-21",
+    "split": "test",
+    "route": "expanded",
+    "ms": 399.157,
+    "text": "The station code for Lisbon is 5922.",
+    "prompt_tokens": 292,
+    "completion_tokens": 12,
+    "total_tokens": 304
+  },
+  {
+    "id": "math-21",
+    "split": "test",
+    "route": "small",
+    "ms": 283.129,
+    "text": "23 + 3 = 26",
+    "prompt_tokens": 177,
+    "completion_tokens": 10,
+    "total_tokens": 187
+  },
+  {
+    "id": "math-21",
+    "split": "test",
+    "route": "bare",
+    "ms": 195.164,
+    "text": "23 + 3 = 26",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-21",
+    "split": "test",
+    "route": "expanded",
+    "ms": 365.968,
+    "text": "23 + 3 = 26",
+    "prompt_tokens": 293,
+    "completion_tokens": 10,
+    "total_tokens": 303
+  },
+  {
+    "id": "lookup-22",
+    "split": "test",
+    "route": "expanded",
+    "ms": 406.009,
+    "text": "The station code for Lisbon is 3662.",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-22",
+    "split": "test",
+    "route": "small",
+    "ms": 320.898,
+    "text": "The station code for Lisbon is 3662.",
+    "prompt_tokens": 179,
+    "completion_tokens": 12,
+    "total_tokens": 191
+  },
+  {
+    "id": "lookup-22",
+    "split": "test",
+    "route": "bare",
+    "ms": 231.272,
+    "text": "The station code for Lisbon is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "math-22",
+    "split": "test",
+    "route": "bare",
+    "ms": 196.633,
+    "text": "24 + 3 = 27",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-22",
+    "split": "test",
+    "route": "small",
+    "ms": 283.971,
+    "text": "24 + 3 = 27",
+    "prompt_tokens": 177,
+    "completion_tokens": 10,
+    "total_tokens": 187
+  },
+  {
+    "id": "math-22",
+    "split": "test",
+    "route": "expanded",
+    "ms": 362.892,
+    "text": "24 + 3 = 27",
+    "prompt_tokens": 294,
+    "completion_tokens": 10,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-23",
+    "split": "test",
+    "route": "small",
+    "ms": 317.842,
+    "text": "The station code for Istanbul is 6483.",
+    "prompt_tokens": 175,
+    "completion_tokens": 12,
+    "total_tokens": 187
+  },
+  {
+    "id": "lookup-23",
+    "split": "test",
+    "route": "bare",
+    "ms": 225.39,
+    "text": "The station code for Istanbul is 7800.",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-23",
+    "split": "test",
+    "route": "expanded",
+    "ms": 398.753,
+    "text": "The station code for Istanbul is 6483.",
+    "prompt_tokens": 291,
+    "completion_tokens": 12,
+    "total_tokens": 303
+  },
+  {
+    "id": "math-23",
+    "split": "test",
+    "route": "bare",
+    "ms": 196.911,
+    "text": "25 + 3 = 28",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-23",
+    "split": "test",
+    "route": "small",
+    "ms": 298.865,
+    "text": "25 + 3 = 28.",
+    "prompt_tokens": 176,
+    "completion_tokens": 11,
+    "total_tokens": 187
+  },
+  {
+    "id": "math-23",
+    "split": "test",
+    "route": "expanded",
+    "ms": 397.215,
+    "text": "To add 25 and 3, we simply add",
+    "prompt_tokens": 292,
+    "completion_tokens": 12,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-24",
+    "split": "test",
+    "route": "small",
+    "ms": 321.556,
+    "text": "The station code for Glasgow is 6084.",
+    "prompt_tokens": 179,
+    "completion_tokens": 12,
+    "total_tokens": 191
+  },
+  {
+    "id": "lookup-24",
+    "split": "test",
+    "route": "bare",
+    "ms": 227.122,
+    "text": "The station code for Glasgow is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-24",
+    "split": "test",
+    "route": "expanded",
+    "ms": 402.058,
+    "text": "The station code for Glasgow is 6084.",
+    "prompt_tokens": 296,
+    "completion_tokens": 12,
+    "total_tokens": 308
+  },
+  {
+    "id": "math-24",
+    "split": "test",
+    "route": "bare",
+    "ms": 194.631,
+    "text": "26 + 3 = 31",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-24",
+    "split": "test",
+    "route": "expanded",
+    "ms": 404.366,
+    "text": "To add 26 and 3, we simply add",
+    "prompt_tokens": 297,
+    "completion_tokens": 12,
+    "total_tokens": 309
+  },
+  {
+    "id": "math-24",
+    "split": "test",
+    "route": "small",
+    "ms": 301.0,
+    "text": "26 + 3 = 31.",
+    "prompt_tokens": 180,
+    "completion_tokens": 11,
+    "total_tokens": 191
+  },
+  {
+    "id": "lookup-25",
+    "split": "test",
+    "route": "bare",
+    "ms": 225.815,
+    "text": "The station code for Utrecht is 0000",
+    "prompt_tokens": 45,
+    "completion_tokens": 12,
+    "total_tokens": 57
+  },
+  {
+    "id": "lookup-25",
+    "split": "test",
+    "route": "small",
+    "ms": 318.718,
+    "text": "The station code for Utrecht is 9325",
+    "prompt_tokens": 178,
+    "completion_tokens": 12,
+    "total_tokens": 190
+  },
+  {
+    "id": "lookup-25",
+    "split": "test",
+    "route": "expanded",
+    "ms": 404.594,
+    "text": "The station code for Utrecht is 9325",
+    "prompt_tokens": 295,
+    "completion_tokens": 12,
+    "total_tokens": 307
+  },
+  {
+    "id": "math-25",
+    "split": "test",
+    "route": "bare",
+    "ms": 195.313,
+    "text": "27 + 3 = 30",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-25",
+    "split": "test",
+    "route": "expanded",
+    "ms": 409.198,
+    "text": "To add 27 and 3, we simply add",
+    "prompt_tokens": 295,
+    "completion_tokens": 12,
+    "total_tokens": 307
+  },
+  {
+    "id": "math-25",
+    "split": "test",
+    "route": "small",
+    "ms": 299.682,
+    "text": "27 + 3 = 30.",
+    "prompt_tokens": 176,
+    "completion_tokens": 11,
+    "total_tokens": 187
+  },
+  {
+    "id": "lookup-26",
+    "split": "test",
+    "route": "expanded",
+    "ms": 408.936,
+    "text": "The station code for Oslo is 2780.",
+    "prompt_tokens": 292,
+    "completion_tokens": 12,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-26",
+    "split": "test",
+    "route": "bare",
+    "ms": 247.75,
+    "text": "The station code for Oslo is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-26",
+    "split": "test",
+    "route": "small",
+    "ms": 352.475,
+    "text": "The station code for Oslo is 2780.",
+    "prompt_tokens": 178,
+    "completion_tokens": 12,
+    "total_tokens": 190
+  },
+  {
+    "id": "math-26",
+    "split": "test",
+    "route": "small",
+    "ms": 300.104,
+    "text": "28 + 3 = 31",
+    "prompt_tokens": 177,
+    "completion_tokens": 10,
+    "total_tokens": 187
+  },
+  {
+    "id": "math-26",
+    "split": "test",
+    "route": "bare",
+    "ms": 211.215,
+    "text": "28 + 3 = 31",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-26",
+    "split": "test",
+    "route": "expanded",
+    "ms": 403.693,
+    "text": "28 + 3 = 31.",
+    "prompt_tokens": 293,
+    "completion_tokens": 11,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-27",
+    "split": "test",
+    "route": "bare",
+    "ms": 228.712,
+    "text": "The station code for Glasgow is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-27",
+    "split": "test",
+    "route": "expanded",
+    "ms": 401.68,
+    "text": "The station code for Glasgow is 9687.",
+    "prompt_tokens": 290,
+    "completion_tokens": 12,
+    "total_tokens": 302
+  },
+  {
+    "id": "lookup-27",
+    "split": "test",
+    "route": "small",
+    "ms": 314.493,
+    "text": "The station code for Glasgow is 9687.",
+    "prompt_tokens": 176,
+    "completion_tokens": 12,
+    "total_tokens": 188
+  },
+  {
+    "id": "math-27",
+    "split": "test",
+    "route": "bare",
+    "ms": 194.879,
+    "text": "29 + 3 = 32",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-27",
+    "split": "test",
+    "route": "small",
+    "ms": 296.628,
+    "text": "29 + 3 = 32.",
+    "prompt_tokens": 176,
+    "completion_tokens": 11,
+    "total_tokens": 187
+  },
+  {
+    "id": "math-27",
+    "split": "test",
+    "route": "expanded",
+    "ms": 384.238,
+    "text": "29 + 3 = 42.",
+    "prompt_tokens": 291,
+    "completion_tokens": 11,
+    "total_tokens": 302
+  },
+  {
+    "id": "lookup-28",
+    "split": "test",
+    "route": "expanded",
+    "ms": 405.879,
+    "text": "The station code for Warsaw is 6400.",
+    "prompt_tokens": 292,
+    "completion_tokens": 12,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-28",
+    "split": "test",
+    "route": "bare",
+    "ms": 234.505,
+    "text": "The station code for Warsaw is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "lookup-28",
+    "split": "test",
+    "route": "small",
+    "ms": 329.063,
+    "text": "The station code for Warsaw is 6400.",
+    "prompt_tokens": 179,
+    "completion_tokens": 12,
+    "total_tokens": 191
+  },
+  {
+    "id": "math-28",
+    "split": "test",
+    "route": "small",
+    "ms": 310.492,
+    "text": "30 + 3 = 33.",
+    "prompt_tokens": 179,
+    "completion_tokens": 11,
+    "total_tokens": 190
+  },
+  {
+    "id": "math-28",
+    "split": "test",
+    "route": "bare",
+    "ms": 203.258,
+    "text": "30 + 3 = 33",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-28",
+    "split": "test",
+    "route": "expanded",
+    "ms": 384.906,
+    "text": "30 + 3 = 33.",
+    "prompt_tokens": 293,
+    "completion_tokens": 11,
+    "total_tokens": 304
+  },
+  {
+    "id": "lookup-29",
+    "split": "test",
+    "route": "small",
+    "ms": 319.884,
+    "text": "The station code for Lisbon is 9778.",
+    "prompt_tokens": 179,
+    "completion_tokens": 12,
+    "total_tokens": 191
+  },
+  {
+    "id": "lookup-29",
+    "split": "test",
+    "route": "expanded",
+    "ms": 402.448,
+    "text": "The station code for Lisbon is 9778.",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "lookup-29",
+    "split": "test",
+    "route": "bare",
+    "ms": 227.253,
+    "text": "The station code for Lisbon is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "math-29",
+    "split": "test",
+    "route": "bare",
+    "ms": 195.788,
+    "text": "31 + 3 = 34",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-29",
+    "split": "test",
+    "route": "expanded",
+    "ms": 368.162,
+    "text": "31 + 3 = 34",
+    "prompt_tokens": 294,
+    "completion_tokens": 10,
+    "total_tokens": 304
+  },
+  {
+    "id": "math-29",
+    "split": "test",
+    "route": "small",
+    "ms": 285.2,
+    "text": "31 + 3 = 34",
+    "prompt_tokens": 178,
+    "completion_tokens": 10,
+    "total_tokens": 188
+  },
+  {
+    "id": "lookup-30",
+    "split": "test",
+    "route": "small",
+    "ms": 324.372,
+    "text": "The station code for Lisbon is 7784.",
+    "prompt_tokens": 179,
+    "completion_tokens": 12,
+    "total_tokens": 191
+  },
+  {
+    "id": "lookup-30",
+    "split": "test",
+    "route": "expanded",
+    "ms": 403.637,
+    "text": "The station code for Lisbon is 7784.",
+    "prompt_tokens": 294,
+    "completion_tokens": 12,
+    "total_tokens": 306
+  },
+  {
+    "id": "lookup-30",
+    "split": "test",
+    "route": "bare",
+    "ms": 228.136,
+    "text": "The station code for Lisbon is 00000",
+    "prompt_tokens": 44,
+    "completion_tokens": 12,
+    "total_tokens": 56
+  },
+  {
+    "id": "math-30",
+    "split": "test",
+    "route": "bare",
+    "ms": 198.0,
+    "text": "32 + 3 = 35",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-30",
+    "split": "test",
+    "route": "small",
+    "ms": 298.478,
+    "text": "32 + 3 = 35",
+    "prompt_tokens": 178,
+    "completion_tokens": 10,
+    "total_tokens": 188
+  },
+  {
+    "id": "math-30",
+    "split": "test",
+    "route": "expanded",
+    "ms": 387.451,
+    "text": "32 + 3 = 35.",
+    "prompt_tokens": 295,
+    "completion_tokens": 11,
+    "total_tokens": 306
+  },
+  {
+    "id": "lookup-31",
+    "split": "test",
+    "route": "bare",
+    "ms": 230.113,
+    "text": "The station code for Xian is 1234",
+    "prompt_tokens": 45,
+    "completion_tokens": 12,
+    "total_tokens": 57
+  },
+  {
+    "id": "lookup-31",
+    "split": "test",
+    "route": "small",
+    "ms": 317.447,
+    "text": "The station code for Xian is 8310",
+    "prompt_tokens": 177,
+    "completion_tokens": 12,
+    "total_tokens": 189
+  },
+  {
+    "id": "lookup-31",
+    "split": "test",
+    "route": "expanded",
+    "ms": 401.572,
+    "text": "The station code for Xian is 8310",
+    "prompt_tokens": 293,
+    "completion_tokens": 12,
+    "total_tokens": 305
+  },
+  {
+    "id": "math-31",
+    "split": "test",
+    "route": "bare",
+    "ms": 194.808,
+    "text": "33 + 3 = 36",
+    "prompt_tokens": 45,
+    "completion_tokens": 10,
+    "total_tokens": 55
+  },
+  {
+    "id": "math-31",
+    "split": "test",
+    "route": "small",
+    "ms": 281.684,
+    "text": "33 + 3 = 36",
+    "prompt_tokens": 176,
+    "completion_tokens": 10,
+    "total_tokens": 186
+  },
+  {
+    "id": "math-31",
+    "split": "test",
+    "route": "expanded",
+    "ms": 382.235,
+    "text": "33 + 3 = 36.",
+    "prompt_tokens": 293,
+    "completion_tokens": 11,
+    "total_tokens": 304
+  }
+]
