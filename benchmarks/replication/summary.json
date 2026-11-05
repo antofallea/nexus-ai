@@ -1,0 +1,36 @@
+{
+  "auto": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 26,
+    "strict": 0,
+    "tokens": 3909,
+    "median_ms": 268.71,
+    "routes": {
+      "small": 16,
+      "bare": 16
+    }
+  },
+  "small": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 27,
+    "strict": 0,
+    "tokens": 6032,
+    "median_ms": 292.35,
+    "routes": {
+      "small": 32
+    }
+  },
+  "expanded": {
+    "served": 32,
+    "rejected": 0,
+    "correct": 28,
+    "strict": 0,
+    "tokens": 9712,
+    "median_ms": 370.63,
+    "routes": {
+      "expanded": 32
+    }
+  }
+}
