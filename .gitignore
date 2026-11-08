@@ -16,3 +16,4 @@ models/
 *.local.toml
 .vscode/
 .DS_Store
+/src/nexus_ai/static/

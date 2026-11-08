@@ -1,0 +1,25 @@
+{
+  "name": "nexus-console",
+  "private": true,
+  "version": "1.0.0-rc.1",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --outDir ../src/nexus_ai/static --emptyOutDir",
+    "dev": "vite --host 127.0.0.1",
+    "postbuild": "node notices.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  }
+}
