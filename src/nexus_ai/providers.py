@@ -20,8 +20,7 @@ class Answer:
     estimated: bool = False
 
 
-def demo(messages: list[Message], max_tokens: int) -> Answer:
-    question = messages[-1].content
+def demo(messages: list[Message], max_tokens: int, question: str) -> Answer:
     match = re.fullmatch(r"\s*(\d{1,8})\s*([+*-])\s*(\d{1,8})\s*[?]?\s*", question)
     if match:
         a, op, b = match.groups()
@@ -38,7 +37,7 @@ async def complete(
     client: httpx.AsyncClient, r: Route, messages: list[Message], chat: Chat
 ) -> Answer:
     if r.backend == "demo":
-        return demo(messages, chat.max_tokens)
+        return demo(messages, chat.max_tokens, chat.messages[-1].content)
     if r.backend == "forge":
         from .forge import generate
 

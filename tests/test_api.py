@@ -56,6 +56,7 @@ def test_cache_budget_memory(client):
 
 def test_swarm(client):
     r = client.post(url, json=chat(swarm=True, cache="exact")).json()
+    assert r["choices"][0]["message"]["content"] == "63"
     assert r["nexus"]["calls"] == 3 and r["nexus"]["cache"] == "off"
     assert r["nexus"]["estimated_usd"] >= r["nexus"]["cost_usd"]
     assert client.post(url, json=chat(swarm=True, latency_ms=100)).status_code == 422
