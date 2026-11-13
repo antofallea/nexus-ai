@@ -1,0 +1,64 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci && npm run build
+        working-directory: dashboard
+      - run: python -m pip install -c constraints.txt -e '.[dev,rpc]'
+      - run: ruff check . && ruff format --check .
+      - run: scripts/native.sh
+      - run: pytest -q
+        env:
+          NEXUS_SELECTOR: ./build/libselect.so
+          NEXUS_SIMILARITY: ./build/libsim.so
+      - name: Replay frozen study and replication
+        run: |
+          python benchmarks/study.py --replay benchmarks/results/raw.json --out build/report
+          diff benchmarks/results/summary.json build/report/summary.json
+          python benchmarks/replicate.py --replay benchmarks/replication/raw.json --out build/fresh
+          diff benchmarks/replication/summary.json build/fresh/summary.json
+      - run: python -m build --wheel
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: docker compose up -d --build --wait --wait-timeout 120
+      - name: Check dashboard, native inference path and observability
+        run: |
+          curl -fsS localhost:8000/ | grep 'Inference console'
+          curl -fsS localhost:8000/v1/chat/completions -H "Content-Type: application/json" -d '{"messages":[{"role":"user","content":"9*7"}],"nexus":{"context":["math"]}}' | jq -e '.choices[0].message.content=="63"'
+          curl --retry 12 --retry-all-errors --retry-delay 3 -fsS localhost:3000/api/dashboards/uid/nexus | jq -e '.dashboard.title=="NEXUS AI"'
+          for i in {1..20}; do
+            if curl -fsS 'localhost:9090/api/v1/query?query=nexus_requests_total' | jq -e '.data.result|length>0'; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - if: failure()
+        run: docker compose logs --tail=80
