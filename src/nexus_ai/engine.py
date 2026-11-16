@@ -13,6 +13,7 @@ from .cortex import Cortex
 from .optimizer import classify, price, prompt_size, select
 from .providers import Answer, complete
 from .schema import BackendError, Chat, Message, Policy, Rejected, Route
+from .verify import verify_review
 
 CRITIC = "Review the draft for factual errors and missing constraints. Return only your critique."
 REVISE = "Answer the original question using the review. Return only your final answer."
@@ -121,6 +122,7 @@ class Engine:
             raise
         r = plan.route
         billed = []
+        verification = "unverified"
 
         async def run(messages):
             # Reject unexpectedly long drafts before another potentially billable call.
@@ -147,6 +149,7 @@ class Engine:
                     if not review.text:
                         raise BackendError("empty review")
                     answer = await run(follow_up(plan.messages, answer.text, review.text))
+                    answer, verification = verify_review(chat, answer)
                 self.cache.put(plan.key, answer.text, answer.finish)
         except BackendError:
             self.errors.labels("backend").inc()
@@ -161,6 +164,7 @@ class Engine:
         now = int(time.time())
         info = dict(
             **plan.info,
+            verification=verification,
             cost_usd=price(r, p, a),
             usage_estimated=any(x.estimated for x in billed),
             elapsed_ms=round(elapsed * 1000, 3),

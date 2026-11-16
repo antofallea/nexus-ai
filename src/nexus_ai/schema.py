@@ -24,7 +24,7 @@ class Options(Record):
     task: Task | Literal["auto"] = "auto"
     quality: Score = 0.75
     budget_usd: float | None = Field(default=None, ge=0)
-    latency_ms: int | None = Field(default=None, gt=0)
+    latency_ms: int | None = Field(default=None, gt=0, le=100000000)
     local_only: bool = False
     cache: Literal["off", "exact", "semantic"] = "off"
     memory: bool = False

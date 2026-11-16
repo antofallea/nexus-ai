@@ -82,3 +82,30 @@ def test_auth_and_no_fallback(monkeypatch):
         r = c.post(url, json=chat())
         assert len(calls) == 1 and r.status_code == 502 and "private body" not in r.text
         assert "secret-prompt" not in c.post(url, json=chat("secret-prompt", quality=2)).text
+
+
+def test_swarm_narrow_check():
+    def handler(req):
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": "I am unsure"}}],
+                "usage": {"prompt_tokens": 12, "completion_tokens": 3},
+            },
+        )
+
+    policy = Policy.load("configs/hybrid.toml")
+    app = create_app(policy, token="test", transport=httpx.MockTransport(handler))
+    with TestClient(app, headers={"Authorization": "Bearer test"}) as c:
+        r = c.post(url, json=chat("Quanto fa 7 - 12?", swarm=True)).json()
+        assert r["choices"][0]["message"]["content"] == "-5"
+        assert r["nexus"]["verification"] == "calculator_override"
+        assert r["usage"]["total_tokens"] == 45
+        for other in (
+            chat("7 - 12"),
+            chat("Explain 7 - 12", swarm=True),
+            chat(swarm=True, memory=True),
+        ):
+            r = c.post(url, json=other).json()
+            assert r["nexus"]["verification"] == "unverified"
+            assert r["choices"][0]["message"]["content"] == "I am unsure"
