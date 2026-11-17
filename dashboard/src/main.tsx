@@ -33,6 +33,7 @@ type Plan = {
   estimated_input: number;
 };
 type Event = Plan & {
+  verification: string;
   id: string;
   created: number;
   cost_usd: number;
@@ -496,6 +497,16 @@ function App() {
                 </label>
                 <small>{plan && "Cache · " + plan.cache}</small>
               </div>
+              {response?.nexus.verification === "calculator_override" && (
+                <p>Corrected by the integer calculator after review.</p>
+              )}
+              {response?.nexus.verification === "arithmetic_match" && (
+                <p>Checked by the integer calculator.</p>
+              )}
+              {response?.nexus.verification ===
+                "insufficient_output_budget" && (
+                <p>Output limit too small for a verified answer.</p>
+              )}
               {error ? (
                 <p className="error">{error}</p>
               ) : response ? (
