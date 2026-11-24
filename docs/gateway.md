@@ -29,12 +29,19 @@ An OpenAI Python client can target the same API. Install `openai` separately. Th
 import os
 from openai import OpenAI
 
-with OpenAI(base_url="http://127.0.0.1:8000/v1", api_key=os.environ["NEXUS_API_KEY"], max_retries=0) as client:
-    print(client.chat.completions.create(
-        model="auto",
-        messages=[{"role":"user","content":"What is the capital of Italy?"}],
-        max_tokens=32, extra_body={"nexus":{"local_only":True}},
-    ).choices[0].message.content)
+with OpenAI(
+    base_url="http://127.0.0.1:8000/v1", api_key=os.environ["NEXUS_API_KEY"], max_retries=0
+) as client:
+    print(
+        client.chat.completions.create(
+            model="auto",
+            messages=[{"role": "user", "content": "What is the capital of Italy?"}],
+            max_tokens=32,
+            extra_body={"nexus": {"local_only": True}},
+        )
+        .choices[0]
+        .message.content
+    )
 ```
 
 ## HTTP surface
@@ -87,11 +94,16 @@ import grpc, json, os
 from google.protobuf.wrappers_pb2 import StringValue
 
 with grpc.insecure_channel("127.0.0.1:50051") as channel:
-    plan = channel.unary_unary("/nexus.v1.Gateway/Plan",
+    plan = channel.unary_unary(
+        "/nexus.v1.Gateway/Plan",
         request_serializer=StringValue.SerializeToString,
-        response_deserializer=StringValue.FromString)
-    body = {"messages":[{"role":"user","content":"3+3"}],"nexus":{"local_only":True}}
-    result = plan(StringValue(value=json.dumps(body)), timeout=5,
-        metadata=(("authorization", "Bearer " + os.environ["NEXUS_API_KEY"]),))
+        response_deserializer=StringValue.FromString,
+    )
+    body = {"messages": [{"role": "user", "content": "3+3"}], "nexus": {"local_only": True}}
+    result = plan(
+        StringValue(value=json.dumps(body)),
+        timeout=5,
+        metadata=(("authorization", "Bearer " + os.environ["NEXUS_API_KEY"]),),
+    )
     print(json.loads(result.value))
 ```
