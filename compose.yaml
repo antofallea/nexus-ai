@@ -1,7 +1,7 @@
 services:
   gateway:
     build: .
-    image: nexus-ai:1.0.0-rc.1
+    image: nexus-ai:1.0.0-rc.2
     ports: ["127.0.0.1:8000:8000"]
     volumes: ["memory:/state"]
     read_only: true

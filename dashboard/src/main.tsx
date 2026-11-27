@@ -573,7 +573,7 @@ function App() {
           )}
         </article>
         <footer>
-          NEXUS AI / 1.0.0-rc.1
+          NEXUS AI / 1.0.0-rc.2
           <span>Quality scores and cost limits are estimates.</span>
         </footer>
       </main>

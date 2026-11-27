@@ -30,7 +30,7 @@ def create_app(
         yield
         await engine.client.aclose()
 
-    app = FastAPI(title="NEXUS AI", version="1.0.0rc1", lifespan=lifespan)
+    app = FastAPI(title="NEXUS AI", version="1.0.0rc2", lifespan=lifespan)
     app.state.engine = engine
 
     async def auth(request: Request):

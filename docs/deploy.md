@@ -37,8 +37,8 @@ The image includes Rust and CPU similarity libraries, HTTP adapters, gRPC and MC
 The example uses a single replica, a Recreate strategy, a private ClusterIP, a persistent volume claim and a secret called `nexus-auth`. It starts the demo policy behind authentication. The cluster needs a default storage class. Build and load the local image into a disposable kind cluster, or change the manifest to an image accessible in your registry.
 
 ```bash
-docker build -t nexus-ai:1.0.0-rc.1 .
-kind load docker-image nexus-ai:1.0.0-rc.1
+docker build -t nexus-ai:1.0.0-rc.2 .
+kind load docker-image nexus-ai:1.0.0-rc.2
 # In the intended namespace, supply a fresh workspace key in NEXUS_API_KEY
 printf '%s' "${NEXUS_API_KEY:?Set a gateway key first}" | kubectl create secret generic nexus-auth --from-file=token=/dev/stdin
 kubectl apply -f deploy/kubernetes.yaml

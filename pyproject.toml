@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexus-ai-router"
-version = "1.0.0rc1"
+version = "1.0.0rc2"
 description = "Budget-aware model and context routing with ChronoWeave memory"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -30,7 +30,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: gateway
-          image: nexus-ai:1.0.0-rc.1
+          image: nexus-ai:1.0.0-rc.2
           imagePullPolicy: IfNotPresent
           ports: [{containerPort: 8000, name: http}]
           env:
