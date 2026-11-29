@@ -1,5 +1,7 @@
 """Plan before calling any model. No implicit retries or remote fallback."""
 
+import os
+import ssl
 import time
 import uuid
 from collections import deque
@@ -42,8 +44,13 @@ class Engine:
         self.policy = policy
         self.cortex = Cortex(state)
         self.cache = Cache(policy.cache_ttl, policy.semantic_threshold)
+        # A supplied CA replaces public roots for this instance. Never disable verification.
+        ca = os.getenv("NEXUS_CA_FILE")
         self.client = httpx.AsyncClient(
-            timeout=policy.timeout_s, transport=transport, trust_env=False
+            verify=ssl.create_default_context(cafile=ca) if ca else True,
+            timeout=policy.timeout_s,
+            transport=transport,
+            trust_env=False,
         )
         self.history = deque(maxlen=100)
         self.registry = CollectorRegistry()
