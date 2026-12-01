@@ -40,6 +40,7 @@ class Cache:
             name,
             chat.max_tokens,
             chat.nexus.cache,
+            chat.nexus.output_format,
             tuple((m.role, m.content) for m in messages[:-1]),
             messages[-1].content,
         )

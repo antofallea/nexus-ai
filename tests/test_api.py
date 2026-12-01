@@ -109,3 +109,8 @@ def test_swarm_narrow_check():
             r = c.post(url, json=other).json()
             assert r["nexus"]["verification"] == "unverified"
             assert r["choices"][0]["message"]["content"] == "I am unsure"
+
+
+def test_unsupported_output_format(client):
+    assert client.post(url, json=chat(output_format="integer")).status_code == 422
+    assert client.post(url, json=chat(output_format="integer", swarm=True)).status_code == 422

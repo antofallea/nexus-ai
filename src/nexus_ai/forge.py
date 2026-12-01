@@ -3,7 +3,9 @@
 import asyncio
 import gc
 import os
+import re
 import threading
+from functools import lru_cache
 from pathlib import Path
 
 from .providers import Answer
@@ -51,6 +53,31 @@ def _load(route: Route):
     return tokenizer, model
 
 
+@lru_cache(maxsize=1)
+def _decimal_tokens(tokenizer):
+    vocab = tokenizer.get_vocab()
+    digits = tuple(v for k, v in vocab.items() if re.fullmatch(r"[0-9]+", k))
+    if not digits or tokenizer.eos_token_id is None:
+        raise BackendError("integer output unavailable for this tokenizer")
+    return digits, vocab.get("-")
+
+
+def integer_constraint(tokenizer, start: int, cap: int):
+    digits, minus = _decimal_tokens(tokenizer)
+    first = [*digits, minus] if cap > 1 and minus is not None else list(digits)
+    rest = [*digits, tokenizer.eos_token_id]
+
+    def allowed(batch, sequence):
+        count = len(sequence) - start
+        if not count:
+            return first
+        if count == 1 and minus is not None and sequence[-1].item() == minus:
+            return list(digits)
+        return rest
+
+    return allowed
+
+
 def _run(route: Route, messages: list[Message], chat: Chat):
     import torch
 
@@ -72,6 +99,10 @@ def _run(route: Route, messages: list[Message], chat: Chat):
             if kv_bytes(model.config, length, model.dtype.itemsize) > free * 0.8:
                 raise BackendError("insufficient KV headroom")
         params = {"do_sample": bool(chat.temperature)}
+        if chat.nexus.output_format == "integer":
+            params["prefix_allowed_tokens_fn"] = integer_constraint(
+                tokenizer, ids.shape[1], chat.max_tokens
+            )
         if chat.temperature:
             params["temperature"] = chat.temperature
         output = model.generate(
@@ -84,6 +115,8 @@ def _run(route: Route, messages: list[Message], chat: Chat):
         )
         new = output[0, ids.shape[1] :]
         text = tokenizer.decode(new, skip_special_tokens=True)
+        if chat.nexus.output_format == "integer" and not re.fullmatch(r"-?[0-9]+", text):
+            raise BackendError("integer constraint failed")
         return Answer(
             text,
             ids.shape[1],

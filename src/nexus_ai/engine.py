@@ -75,6 +75,8 @@ class Engine:
         plans = []
         rows = []
         for r in self.policy.routes:
+            if o.output_format == "integer" and r.backend != "forge":
+                continue
             if chat.model not in ("auto", r.name) or (o.local_only and r.backend == "cloud"):
                 continue
             # Reserve enough room for both intermediate messages before scheduling review.
@@ -102,6 +104,7 @@ class Engine:
                 route=r.name,
                 backend=r.backend,
                 task=task,
+                output_format=o.output_format,
                 quality_prior=score,
                 estimated_usd=estimate,
                 expected_ms=delay,
@@ -116,7 +119,7 @@ class Engine:
         selected = select(rows, o)
         if selected < 0:
             raise Rejected(
-                "No route satisfies the model, locality, window, quality and estimated budget constraints"
+                "No route satisfies the model, format, locality, window, quality and estimated budget constraints"
             )
         return plans[selected]
 

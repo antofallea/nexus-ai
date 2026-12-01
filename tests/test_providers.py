@@ -50,3 +50,45 @@ async def test_forge():
         result = await complete(client, route, q.messages, q)
     assert result.text and result.prompt > 0 and 0 < result.completion <= 12
     print(result)
+
+
+def test_integer_constraint():
+    from nexus_ai.forge import integer_constraint
+
+    class Tiny:
+        eos_token_id = 9
+
+        def get_vocab(self):
+            return {"9": 0, "0": 1, "-": 2, "A": 3, "12": 4}
+
+    tokenizer = Tiny()
+    rule = integer_constraint(tokenizer, 2, 4)
+    assert rule(0, [0, 0]) == [0, 1, 4, 2]
+    assert rule(0, [0, 0, SimpleNamespace(item=lambda: 2)]) == [0, 1, 4]
+    assert 9 in rule(0, [0, 0, SimpleNamespace(item=lambda: 1)])
+    assert 2 not in integer_constraint(tokenizer, 0, 1)(0, [])
+
+
+@pytest.mark.skipif(not os.getenv("NEXUS_MODELS"), reason="requires local checkpoint")
+async def test_real_integer():
+    import re
+
+    from nexus_ai import forge
+    from nexus_ai.engine import Engine
+
+    engine = Engine(Policy.load("configs/forge.toml"))
+    try:
+        query = Chat(
+            messages=[{"role": "user", "content": "What is 4 + 3?"}],
+            max_tokens=10,
+            nexus={"output_format": "integer", "cache": "exact"},
+        )
+        result = await engine.chat(query)
+        assert re.fullmatch("-?[0-9]+", result["choices"][0]["message"]["content"])
+        if os.getenv("NEXUS_DEVICE") == "cuda":
+            assert forge._resident[-1].device.type == "cuda"
+        assert not result["nexus"]["usage_estimated"]
+        query.nexus.output_format = "text"
+        assert engine.plan(query).cached is None
+    finally:
+        await engine.client.aclose()
