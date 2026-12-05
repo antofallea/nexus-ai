@@ -1,5 +1,6 @@
 """Plan before calling any model. No implicit retries or remote fallback."""
 
+import asyncio
 import os
 import ssl
 import time
@@ -52,6 +53,7 @@ class Engine:
             transport=transport,
             trust_env=False,
         )
+        self.pending: dict[tuple, asyncio.Future[Answer | None]] = {}
         self.history = deque(maxlen=100)
         self.registry = CollectorRegistry()
         self.requests = Counter(
@@ -148,8 +150,33 @@ class Engine:
             self.cost.labels(r.name).inc(price(r, a.prompt, a.completion))
             return a
 
+        async def shared_completion():
+            # Only exact matches for deterministic, cache-enabled requests share work.
+            # A memory write separates old and new workspaces even if the prompt is unchanged.
+            generation = self.cortex.writes
+            key = (generation, plan.key)
+            if key in self.pending:
+                result = await asyncio.shield(self.pending[key])
+                if result is None:
+                    raise BackendError("shared generation failed")
+                plan.info.update(cache="coalesced", calls=0)
+                return result
+            future = asyncio.get_running_loop().create_future()
+            self.pending[key] = future
+            result = None
+            try:
+                result = await run(plan.messages)
+                if self.cortex.writes == generation:
+                    self.cache.put(plan.key, result.text, result.finish)
+                return result
+            finally:
+                self.pending.pop(key)
+                future.set_result(result)
+
         try:
             answer = plan.cached
+            if not answer and plan.key is not None:
+                answer = await shared_completion()
             if not answer:
                 answer = await run(plan.messages)
                 if chat.nexus.swarm:
@@ -160,7 +187,6 @@ class Engine:
                         raise BackendError("empty review")
                     answer = await run(follow_up(plan.messages, answer.text, review.text))
                     answer, verification = verify_review(chat, answer)
-                self.cache.put(plan.key, answer.text, answer.finish)
         except BackendError:
             self.errors.labels("backend").inc()
             raise
