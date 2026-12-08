@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "torch": "2.10.0+cu126",
+    "transformers": "4.57.6",
+    "dtype": "torch.bfloat16",
+    "peak_allocated_bytes": 288623104,
+    "elapsed_seconds": 136.463,
+    "board_energy_joules": 12120.547
+  },
+  "results": {
+    "expanded": {
+      "served": 256,
+      "rejected": 0,
+      "correct": 210,
+      "strict": 0,
+      "tokens": 77869,
+      "median_ms": 123.71,
+      "routes": {
+        "expanded": 256
+      },
+      "p95_ms": 129.75,
+      "math_correct": 96,
+      "lookup_correct": 114,
+      "format_valid": 0,
+      "at_cap": 154
+    },
+    "small": {
+      "served": 256,
+      "rejected": 0,
+      "correct": 220,
+      "strict": 0,
+      "tokens": 48319,
+      "median_ms": 121.26,
+      "routes": {
+        "small": 256
+      },
+      "p95_ms": 128.014,
+      "math_correct": 106,
+      "lookup_correct": 114,
+      "format_valid": 0,
+      "at_cap": 141
+    },
+    "auto": {
+      "served": 256,
+      "rejected": 0,
+      "correct": 214,
+      "strict": 0,
+      "tokens": 31313,
+      "median_ms": 120.76,
+      "routes": {
+        "small": 128,
+        "bare": 128
+      },
+      "p95_ms": 126.53,
+      "math_correct": 100,
+      "lookup_correct": 114,
+      "format_valid": 0,
+      "at_cap": 129
+    },
+    "expanded_integer": {
+      "served": 256,
+      "rejected": 0,
+      "correct": 16,
+      "strict": 16,
+      "tokens": 77044,
+      "median_ms": 67.53,
+      "routes": {
+        "expanded": 256
+      },
+      "p95_ms": 132.23,
+      "math_correct": 0,
+      "lookup_correct": 16,
+      "format_valid": 256,
+      "at_cap": 111
+    },
+    "auto_integer": {
+      "served": 256,
+      "rejected": 0,
+      "correct": 16,
+      "strict": 16,
+      "tokens": 30565,
+      "median_ms": 66.09,
+      "routes": {
+        "small": 128,
+        "bare": 128
+      },
+      "p95_ms": 132.139,
+      "math_correct": 0,
+      "lookup_correct": 16,
+      "format_valid": 256,
+      "at_cap": 112
+    }
+  }
+}
