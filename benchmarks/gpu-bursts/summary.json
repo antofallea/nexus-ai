@@ -1,0 +1,27 @@
+{
+  "results": {
+    "off": {
+      "requests": 256,
+      "generations": 256,
+      "outcomes": {
+        "off": 256
+      },
+      "tokens": 13056,
+      "p50_ms": 1060.153,
+      "p95_ms": 1991.073
+    },
+    "exact": {
+      "requests": 256,
+      "generations": 16,
+      "outcomes": {
+        "miss": 16,
+        "coalesced": 240
+      },
+      "tokens": 816,
+      "p50_ms": 153.601,
+      "p95_ms": 186.601
+    }
+  },
+  "batches": 16,
+  "same_answer_batches": 16
+}
