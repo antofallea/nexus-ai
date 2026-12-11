@@ -99,7 +99,7 @@ def _run(route: Route, messages: list[Message], chat: Chat):
             if kv_bytes(model.config, length, model.dtype.itemsize) > free * 0.8:
                 raise BackendError("insufficient KV headroom")
         params = {"do_sample": bool(chat.temperature)}
-        if chat.nexus.output_format == "integer":
+        if chat.nexus.output_format == "integer_grammar":
             params["prefix_allowed_tokens_fn"] = integer_constraint(
                 tokenizer, ids.shape[1], chat.max_tokens
             )
@@ -115,7 +115,7 @@ def _run(route: Route, messages: list[Message], chat: Chat):
         )
         new = output[0, ids.shape[1] :]
         text = tokenizer.decode(new, skip_special_tokens=True)
-        if chat.nexus.output_format == "integer" and not re.fullmatch(r"-?[0-9]+", text):
+        if chat.nexus.output_format == "integer_grammar" and not re.fullmatch(r"-?[0-9]+", text):
             raise BackendError("integer constraint failed")
         return Answer(
             text,

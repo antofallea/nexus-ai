@@ -47,7 +47,7 @@ def make_request(case, strategy):
     name, _, mode = strategy.partition("_")
     q = request(case, name, 0.5)
     if mode:
-        q.nexus.output_format = "integer"
+        q.nexus.output_format = "integer_grammar"
     return q
 
 

@@ -70,7 +70,8 @@ def test_integer_constraint():
 
 
 @pytest.mark.skipif(not os.getenv("NEXUS_MODELS"), reason="requires local checkpoint")
-async def test_real_integer():
+@pytest.mark.parametrize("mode", ["integer", "integer_grammar"])
+async def test_real_integer(mode):
     import re
 
     from nexus_ai import forge
@@ -80,8 +81,8 @@ async def test_real_integer():
     try:
         query = Chat(
             messages=[{"role": "user", "content": "What is 4 + 3?"}],
-            max_tokens=10,
-            nexus={"output_format": "integer", "cache": "exact"},
+            max_tokens=24,
+            nexus={"output_format": mode, "cache": "exact"},
         )
         result = await engine.chat(query)
         assert re.fullmatch("-?[0-9]+", result["choices"][0]["message"]["content"])
@@ -92,3 +93,31 @@ async def test_real_integer():
         assert engine.plan(query).cached is None
     finally:
         await engine.client.aclose()
+
+
+def test_integer_extraction():
+    from nexus_ai.providers import Answer
+    from nexus_ai.verify import format_integer
+
+    for s, expected in [
+        ("42", "42"),
+        ("Answer: 99.", "99"),
+        ("7 - 10 = -3", "-3"),
+        ("4 + 8 is 12.", "12"),
+        ("The code for Rome is 0021.", "0021"),
+    ]:
+        result = format_integer(Answer(s, 13, 9))
+        assert result.text == expected and result.completion == 9
+    for s in [
+        "1.234",
+        "3 or 4",
+        "A is 1 and B is 2",
+        "The answer is 2.50",
+        "I don't know.",
+        "3+4",
+        "1 or 2 is 3",
+    ]:
+        with pytest.raises(BackendError):
+            format_integer(Answer(s, 10, 5))
+    with pytest.raises(BackendError):
+        format_integer(Answer("The answer is 12", 10, 5, "length"))

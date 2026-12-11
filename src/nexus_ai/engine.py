@@ -16,7 +16,7 @@ from .cortex import Cortex
 from .optimizer import classify, price, prompt_size, select
 from .providers import Answer, complete
 from .schema import BackendError, Chat, Message, Policy, Rejected, Route
-from .verify import verify_review
+from .verify import format_integer, verify_review
 
 CRITIC = "Review the draft for factual errors and missing constraints. Return only your critique."
 REVISE = "Answer the original question using the review. Return only your final answer."
@@ -74,10 +74,20 @@ class Engine:
         o = chat.nexus
         task = classify(chat.messages[-1].content) if o.task == "auto" else o.task
         ctx = self.cortex.prepare(chat)
+        if o.output_format == "integer":
+            # Account for the instruction before checking route context and price.
+            question = chat.messages[-1].content
+            hint = "Answer with the number only."
+            if not question.rstrip().endswith(hint):
+                value = question + " " + hint
+                if len(value) > 64000:
+                    raise Rejected("insufficient prompt space for output format")
+                last = Message(role="user", content=value)
+                chat = chat.model_copy(update={"messages": [*chat.messages[:-1], last]})
         plans = []
         rows = []
         for r in self.policy.routes:
-            if o.output_format == "integer" and r.backend != "forge":
+            if o.output_format != "text" and r.backend != "forge":
                 continue
             if chat.model not in ("auto", r.name) or (o.local_only and r.backend == "cloud"):
                 continue
@@ -148,7 +158,7 @@ class Engine:
             a = await complete(self.client, r, messages, chat)
             billed.append(a)
             self.cost.labels(r.name).inc(price(r, a.prompt, a.completion))
-            return a
+            return format_integer(a) if chat.nexus.output_format == "integer" else a
 
         async def shared_completion():
             # Only exact matches for deterministic, cache-enabled requests share work.

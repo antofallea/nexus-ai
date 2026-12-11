@@ -28,3 +28,22 @@ def verify_review(q: Chat, final: Answer) -> tuple[Answer, str]:
         return final, "insufficient_output_budget"
     # The provider's billed usage stays unchanged. Expose the substitution to callers.
     return replace(final, text=expected, finish="stop"), "calculator_override"
+
+
+def format_integer(answer: Answer) -> Answer:
+    """Extract one unambiguous integer without evaluating the question or using labels."""
+    from .schema import BackendError
+
+    text = answer.text.strip()
+    # Do not silently accept a prefix that was cut off during generation.
+    if answer.finish != "stop":
+        raise BackendError("incomplete numeric output")
+    match = re.fullmatch(
+        r"(?:(?:[+-]?[0-9]+\s*[+*/×-]\s*[+-]?[0-9]+\s*(?:=|is|equals))\s*|"
+        r"(?:(?:[A-Za-z'-]+ ){1,16}(?:is|equals)|(?:answer|result)\s*:)\s*)?([+-]?[0-9]+)\.?",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if not match:
+        raise BackendError("ambiguous numeric output")
+    return replace(answer, text=match[1].removeprefix("+"))

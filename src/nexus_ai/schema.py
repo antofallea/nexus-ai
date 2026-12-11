@@ -32,7 +32,7 @@ class Options(Record):
         default_factory=list, max_length=64
     )
     swarm: bool = False
-    output_format: Literal["text", "integer"] = "text"
+    output_format: Literal["text", "integer", "integer_grammar"] = "text"
 
 
 class Chat(Record):
@@ -45,7 +45,7 @@ class Chat(Record):
 
     @model_validator(mode="after")
     def check_chat(self):
-        if self.nexus.swarm and self.nexus.output_format == "integer":
+        if self.nexus.swarm and self.nexus.output_format != "text":
             raise ValueError("review requires free text")
         if self.messages[-1].role != "user":
             raise ValueError("the last message must be from the user")
