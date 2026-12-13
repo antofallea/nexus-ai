@@ -73,7 +73,6 @@ class Engine:
     def plan(self, chat: Chat) -> Plan:
         o = chat.nexus
         task = classify(chat.messages[-1].content) if o.task == "auto" else o.task
-        ctx = self.cortex.prepare(chat)
         if o.output_format == "integer":
             # Account for the instruction before checking route context and price.
             question = chat.messages[-1].content
@@ -84,6 +83,7 @@ class Engine:
                     raise Rejected("insufficient prompt space for output format")
                 last = Message(role="user", content=value)
                 chat = chat.model_copy(update={"messages": [*chat.messages[:-1], last]})
+        ctx = self.cortex.prepare(chat)
         plans = []
         rows = []
         for r in self.policy.routes:

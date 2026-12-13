@@ -121,3 +121,27 @@ def test_integer_extraction():
             format_integer(Answer(s, 10, 5))
     with pytest.raises(BackendError):
         format_integer(Answer("The answer is 12", 10, 5, "length"))
+
+
+async def test_numeric_instruction_precedes_context_selection(monkeypatch):
+    from nexus_ai.cortex import Context
+    from nexus_ai.engine import Engine
+
+    seen = []
+    engine = Engine(Policy.load("configs/forge.toml"))
+    try:
+
+        def record(chat):
+            seen.append(chat.messages[-1].content)
+            return Context([], 0)
+
+        monkeypatch.setattr(engine.cortex, "prepare", record)
+        original = Chat(
+            messages=[{"role": "user", "content": "2 + 5"}], nexus={"output_format": "integer"}
+        )
+        prepared = engine.plan(original)
+        assert seen == ["2 + 5 Answer with the number only."]
+        assert prepared.messages[-1].content == seen[0]
+        assert original.messages[-1].content == "2 + 5"
+    finally:
+        await engine.client.aclose()
