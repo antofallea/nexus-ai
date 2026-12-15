@@ -72,3 +72,22 @@ def test_grpc(gateway):
             assert json.loads(result.value)["choices"][0]["message"]["content"] == "6"
     finally:
         server.stop(0).wait()
+
+
+async def test_mcp_stdio_roundtrip(gateway):
+    import os
+    import sys
+
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+
+    options = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "nexus_ai.cli", "mcp"],
+        env={"NEXUS_API_KEY": "test", "NEXUS_URL": os.environ["NEXUS_URL"]},
+    )
+    async with stdio_client(options) as (read, write), ClientSession(read, write) as session:
+        await session.initialize()
+        result = await session.call_tool("chat", {"prompt": "8*7"})
+        assert not result.isError
+        assert json.loads(result.content[0].text)["choices"][0]["message"]["content"] == "56"
