@@ -41,6 +41,12 @@ jobs:
           diff benchmarks/results/summary.json build/report/summary.json
           python benchmarks/replicate.py --replay benchmarks/replication/raw.json --out build/fresh
           diff benchmarks/replication/summary.json build/fresh/summary.json
+          python benchmarks/scale.py --replay benchmarks/gpu/raw.json --out build/gpu
+          diff benchmarks/gpu/summary.json build/gpu/summary.json
+          python benchmarks/bursts.py --replay benchmarks/gpu-bursts/raw.json --out build/bursts
+          diff benchmarks/gpu-bursts/summary.json build/bursts/summary.json
+          python benchmarks/formatting.py --replay benchmarks/gpu-formatting/raw.json --out build/formatting
+          diff benchmarks/gpu-formatting/summary.json build/formatting/summary.json
       - run: python -m build --wheel
   containers:
     runs-on: ubuntu-latest
