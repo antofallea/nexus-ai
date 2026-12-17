@@ -26,3 +26,34 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -c constraints.txt -e '.[dev]'
       - run: scripts/acceptance/provider.sh
+  forge-console:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      NEXUS_DEVICE: cpu
+      NEXUS_MODELS: ${{ github.workspace }}/models
+      HF_HUB_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci && npm run build
+        working-directory: dashboard
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.10.0+cpu'
+          python -m pip install -c constraints.txt -e '.[dev,rpc,forge]' 'transformers==4.57.6' playwright
+          python -m playwright install --with-deps chromium --only-shell
+          python scripts/fetch_smol.py
+      - run: scripts/native.sh
+      - run: pytest -q
+        env:
+          NEXUS_SELECTOR: ./build/libselect.so
+          NEXUS_SIMILARITY: ./build/libsim.so
+      - run: python scripts/acceptance/console.py

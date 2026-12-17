@@ -175,6 +175,7 @@ function App() {
     [quality, setQuality] = useState(75);
   const [cache, setCache] = useState("exact"),
     [swarm, setSwarm] = useState(false),
+    [integer, setInteger] = useState(false),
     [memory, setMemory] = useState(false),
     [local, setLocal] = useState(true);
   const [key, setKey] = useState(""),
@@ -189,6 +190,7 @@ function App() {
     [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("Connecting"),
     [refresh, reload] = useState(0);
+  const supportsInteger = data.routes.some((r) => r.backend === "forge");
   const body = JSON.stringify({
     messages: [{ role: "user", content: prompt }],
     nexus: {
@@ -197,6 +199,7 @@ function App() {
       swarm,
       memory,
       local_only: local,
+      output_format: supportsInteger && integer && !swarm ? "integer" : "text",
       budget_usd: budget ? Number(budget) : null,
       latency_ms: limit ? Number(limit) : null,
     },
@@ -437,6 +440,17 @@ function App() {
                     />
                     Swarm review
                   </label>
+                  {supportsInteger && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={!swarm && integer}
+                        disabled={swarm}
+                        onChange={(e) => setInteger(e.target.checked)}
+                      />
+                      Integer only
+                    </label>
+                  )}
                 </div>
                 {!local && (
                   <p>
