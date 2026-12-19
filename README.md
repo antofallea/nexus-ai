@@ -1,13 +1,14 @@
 # NEXUS AI
 
 [![CI](https://github.com/antofallea/nexus-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/antofallea/nexus-ai/actions/workflows/ci.yml)
+[![Acceptance](https://github.com/antofallea/nexus-ai/actions/workflows/acceptance.yml/badge.svg)](https://github.com/antofallea/nexus-ai/actions/workflows/acceptance.yml)
 [![License](https://img.shields.io/badge/license-MIT-18754c)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-274c42)](pyproject.toml)
 [![Stage](https://img.shields.io/badge/stage-release%20candidate-a46824)](https://github.com/antofallea/nexus-ai/releases)
 
 **Choose a model and a context budget before spending tokens.** NEXUS compares inference routes on predicted cost, latency, quality and locality. A preflight request explains the choice without invoking a model. An infeasible request returns a rejection.
 
-[Italiano](docs/italiano.md) · [API and SDK](docs/gateway.md) · [Deployment](docs/deploy.md) · [BenchLab](benchmarks/README.md) · [Technical report](paper/nexus-ai.pdf)
+[Italiano](docs/italiano.md) · [API and SDK](docs/gateway.md) · [Deployment](docs/deploy.md) · [BenchLab](benchmarks/README.md) · [CPU report](paper/nexus-ai.pdf) · [GPU report](paper/validation.pdf)
 
 ![NEXUS AI local console with a routing diagram, cost estimate, response and cache outcomes](docs/console.png)
 
@@ -68,7 +69,23 @@ Supply the gateway key in the console or via a Bearer header. Keep it private. [
 | SWARM | Optional draft, critique and revision on the chosen model with narrow arithmetic verification |
 | BenchLab | Fit route scores, compare fixed context policies, replay measurements and report rejected requests |
 
-## Measured trade-off
+## GPU validation and simultaneous requests
+
+On an RTX 4050 Laptop GPU, the automatic policy used **31,313 tokens** on 256 synthetic prompts, compared with 77,869 for expanded context. Numeric scoring favored the compact route.
+
+| Route | Correct number | Median elapsed | Total tokens |
+| --- | ---: | ---: | ---: |
+| Expanded | 210/256 | 123.71 ms | 77,869 |
+| Compact | 220/256 | 121.26 ms | 48,319 |
+| Automatic | 214/256 | 120.76 ms | 31,313 |
+
+The three text routes scored zero strict number-only replies. A grammar-only trial enforced syntax but answered just 16/256 correctly. On **128 fresh questions** with a larger output cap, the optional integer formatter produced 110 exact answers. The other 18 contained arithmetic mistakes.
+
+When 16 identical HTTP requests arrived together, the exact cache allowed one in-flight generation to serve the group. Across 16 groups this reduced model calls from 256 to 16. Unique requests cannot obtain this reduction.
+
+[GPU results and failure analysis](paper/validation.md) · [Raw data and reproduction](benchmarks/README.md#gpu-validation-in-rc2) · [Kubernetes, browser and HTTPS acceptance tests](.github/workflows/acceptance.yml)
+
+## CPU pilot
 
 In a fresh replication on **32 synthetic questions**, every strategy used the same 135M model on CPU. The adaptive route chose no context for 16 additions and compact context for 16 lookups.
 
@@ -78,7 +95,7 @@ In a fresh replication on **32 synthetic questions**, every strategy used the sa
 | Compact context | 6,032 | 292.35 ms | 27/32 | 0/32 |
 | Adaptive, floor 0.50 | 3,909 | 268.71 ms | 26/32 | 0/32 |
 
-Adaptive routing used **59.8% fewer tokens** than expanded context and lost two correct answers. Every strategy failed the strict format check. These numbers characterize a small controlled workload. Cloud spend, power, general model quality and production throughput remain unmeasured.
+Adaptive routing used **59.8% fewer tokens** than expanded context and lost two correct answers. Every strategy failed the strict format check. These numbers characterize a small controlled workload. These data do not establish cloud savings, energy savings, general model quality or production throughput.
 
 [Inspect all 96 fresh outputs](benchmarks/replication/raw.json) · [Reproduce the study](benchmarks/README.md) · [Read the limitations](paper/report.md)
 

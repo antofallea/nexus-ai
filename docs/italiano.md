@@ -23,3 +23,10 @@ Per avviare un modello reale segui [la procedura CPU](../README.md#run-a-real-mo
 - **Recent requests** mostra al massimo 100 richieste completate. I testi delle conversazioni sono esclusi da questo elenco.
 
 Nel [rapporto tecnico](../paper/nexus-ai.pdf) la strategia automatica ha consumato meno token a scapito di due risposte corrette rispetto al contesto esteso. Il campione è piccolo. Prima dell’uso su dati reali, misura la qualità sui tuoi casi e leggi i [limiti operativi](../SECURITY.md).
+
+## Novità della seconda versione candidata
+
+- Le richieste uguali e simultanee con cache attiva possono condividere una singola generazione. Nella prova con 16 gruppi di 16 richieste duplicate sono bastate 16 generazioni. Questo vantaggio dipende dalla presenza di duplicati.
+- Con FORGE puoi attivare **Integer only** per ottenere un intero. Il formato non garantisce la correttezza. Nella prova su 128 domande nuove ci sono stati 18 errori aritmetici. Le risposte ambigue o troncate vengono rifiutate.
+- Il [rapporto GPU](../paper/validation.pdf) presenta le misure e i limiti dei test sulla RTX 4050. I dati grezzi sono inclusi nella cartella [benchmarks](../benchmarks).
+- La verifica su Kubernetes ha controllato il recupero della memoria dopo la sostituzione del pod. Il test HTTPS ha utilizzato un server llama.cpp indipendente con chiavi temporanee. Entrambi gli ambienti di prova sono stati rimossi al termine.

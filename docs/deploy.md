@@ -10,6 +10,7 @@ Run `nexus serve` in the active environment. It binds to 127.0.0.1:8000. Use a s
 | NEXUS_API_KEY | Shared Bearer key. Required with a live backend |
 | NEXUS_STATE | ChronoWeave directory. Omit for transient memory |
 | NEXUS_URL | HTTP base for SDK and bridges, without the /v1 suffix |
+| NEXUS_CA_FILE | Optional PEM trust bundle for upstream HTTPS. Replaces the default roots for all routes |
 | NEXUS_MODELS | Directory of trusted local checkpoints, one subdirectory per model ID |
 | NEXUS_DEVICE | auto, cpu or cuda for FORGE |
 | NEXUS_SELECTOR | Absolute path to a trusted Rust selection library |
@@ -46,4 +47,14 @@ kubectl rollout status deployment/nexus
 kubectl port-forward service/nexus 8000:8000
 ```
 
-For a live service, mount the policy and inject upstream credentials separately. Back up the memory volume, restrict access to secrets and test recovery before relying on persistence. The checked-in workflow exercises Compose. Kubernetes manifests receive static tests only.
+For a live service, mount the policy and inject upstream credentials separately. Back up the memory volume, restrict access to secrets and test recovery before relying on persistence. The CI workflow runs Compose. The acceptance workflow also deploys the manifest to an ephemeral kind cluster, writes a memory entry, replaces the pod and checks that the new pod retrieves it.
+
+## Acceptance tests
+
+The [acceptance workflow](../.github/workflows/acceptance.yml) runs manually and for release tags. It has read-only repository permissions and three independent jobs.
+
+1. `scripts/acceptance/cluster.sh` builds the image, downloads a checksum-pinned kind binary, creates an isolated kubeconfig and cluster, and deletes that cluster after the checks. Run with Docker, kubectl, curl and OpenSSL on Linux x86_64.
+2. `scripts/acceptance/provider.sh` starts a separate llama.cpp process with a pinned [Q8 checkpoint](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/tree/09816acd5d99df7be770d85ea30822623dab342c), temporary TLS credentials and a generated API token. It checks trust rejection, locality, bearer authentication, real generation and cost accounting on the HTTP cloud adapter. The test runs on loopback and uses no commercial keys or actual provider invoices.
+3. `python scripts/acceptance/console.py` drives Chromium against the built console and a local PyTorch checkpoint. See the workflow for browser setup. It also runs the full Python suite with native backends before the browser check.
+
+These jobs create temporary test environments. They do not expose a public inference endpoint or deploy into an existing production namespace.

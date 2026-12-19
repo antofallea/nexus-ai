@@ -71,6 +71,7 @@ The chat subset accepts 1–128 text messages with roles `system`, `user` and `a
 | memory | false | Retrieve evidence from the shared ChronoWeave instance |
 | cache | off | off, exact or semantic. Console starts in exact mode |
 | swarm | false | Three sequential calls with separate roles on one selected model |
+| output_format | text | Use integer for strict numeric answers on FORGE |
 
 ## Interpreting a decision
 
@@ -107,3 +108,13 @@ with grpc.insecure_channel("127.0.0.1:50051") as channel:
     )
     print(json.loads(result.value))
 ```
+
+## Numeric answers and concurrent requests
+
+The optional `nexus.output_format` defaults to `text`. The console offers **Integer only** when FORGE is available. The equivalent SDK call is `gateway.chat("What is 4 + 3?", output_format="integer", local_only=True)`. The only guarantee for successful formatting is syntax. The model can produce a wrong number.
+
+- `integer` adds a short format instruction before retrieval, pricing and inference unless the same instruction is already present. The gateway recognizes an integer, a simple equation or a narrow English sentence with one final integer. Truncated or ambiguous generations return 502 and are not cached. They still consume model resources. The formatter uses no answer key and does no calculation.
+- `integer_grammar` is an experimental ablation in BenchLab. It restricts token generation directly. It produced only 16 correct answers in 256 automatic trials. Avoid using it as a quality shortcut.
+- Both numeric modes require FORGE and are incompatible with SWARM. An unsupported request returns 422.
+
+With caching enabled, identical simultaneous zero-temperature requests on the same route can share one generation. Each caller gets its own request ID. The leader records model usage. Followers report `cache=coalesced`, zero additional tokens and zero calls. Their preflight estimates still reflect the original plan. A cancelled follower cannot cancel the underlying request. A failed leader releases all followers with an error and there is no automatic retry. A memory write separates pending work across revisions. Generated outputs ending at the token cap can be shared in flight but never enter the in-memory TTL cache.
