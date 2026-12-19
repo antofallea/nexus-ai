@@ -1,6 +1,6 @@
 # GPU routing and repeat requests
 
-**NEXUS AI · Technical report 02 · December 2026**  
+**NEXUS AI · Technical report 02 · December 2026**<br>
 Release candidate 2 / Engineering validation · Not peer reviewed
 
 ## Main result
