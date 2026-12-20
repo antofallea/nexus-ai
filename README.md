@@ -69,6 +69,42 @@ Supply the gateway key in the console or via a Bearer header. Keep it private. [
 | SWARM | Optional draft, critique and revision on the chosen model with narrow arithmetic verification |
 | BenchLab | Fit route scores, compare fixed context policies, replay measurements and report rejected requests |
 
+## MCP server (stdio)
+
+NEXUS AI ships with a **stdio Model Context Protocol (MCP) server** (`nexus mcp`) that exposes budget-aware preflight planning, routed inference, and ChronoWeave memory writes to Claude Desktop, Cursor, Windsurf, Codex, and other stdio MCP clients.
+
+Install with the `rpc` extra and start the local HTTP gateway (`nexus serve`):
+
+```bash
+python -m pip install -c constraints.txt -e '.[rpc]'
+nexus serve
+```
+
+**Exposed MCP tools:**
+
+- `plan` — preflight route, cost, latency, and token budget estimation without invoking a model (`prompt`, `quality=0.75`, `local_only=true`).
+- `chat` — execute routed inference (`prompt`, `quality=0.75`, `local_only=true`, `memory=false`).
+- `remember` — write explicit evidence to the workspace's ChronoWeave store (`key`, `text`, `source`; treat memory writes as privileged actions).
+
+**MCP client configuration (`mcpServers`):**
+
+```json
+{
+  "mcpServers": {
+    "nexus-ai": {
+      "command": "/path/to/.venv/bin/nexus",
+      "args": ["mcp"],
+      "env": {
+        "NEXUS_URL": "http://127.0.0.1:8000",
+        "NEXUS_API_KEY": ""
+      }
+    }
+  }
+}
+```
+
+Or invoke directly via `python -m nexus_ai.cli mcp`. Set `NEXUS_API_KEY` when targeting an authenticated gateway; leave unset for the local offline demo. See [Gateway and integrations](docs/gateway.md#optional-bridges) for details.
+
 ## GPU validation and simultaneous requests
 
 On an RTX 4050 Laptop GPU, the automatic policy used **31,313 tokens** on 256 synthetic prompts, compared with 77,869 for expanded context. Numeric scoring favored the compact route.
