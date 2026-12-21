@@ -1,4 +1,6 @@
 # NEXUS AI
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-antofallea-nexus-ai-080f4e0b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-antofallea-nexus-ai-080f4e0b)
+
 
 [![CI](https://github.com/antofallea/nexus-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/antofallea/nexus-ai/actions/workflows/ci.yml)
 [![Acceptance](https://github.com/antofallea/nexus-ai/actions/workflows/acceptance.yml/badge.svg)](https://github.com/antofallea/nexus-ai/actions/workflows/acceptance.yml)
