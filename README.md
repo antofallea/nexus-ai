@@ -1,12 +1,37 @@
 # NEXUS AI
+
+<p align="left">
+  <a href="https://github.com/antofallea/nexus-ai/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/antofallea/nexus-ai/ci.yml?style=for-the-badge&label=CI&logo=githubactions" alt="CI" />
+  </a>
+  <a href="https://github.com/antofallea/nexus-ai/actions/workflows/acceptance.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/antofallea/nexus-ai/acceptance.yml?style=for-the-badge&label=Acceptance&logo=githubactions" alt="Acceptance" />
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/Rust-Constrained_Router-f59e0b?style=for-the-badge&logo=rust&logoColor=black" alt="Rust Router" />
+  <img src="https://img.shields.io/badge/MCP-Stdio_Server-7c3aed?style=for-the-badge" alt="MCP Server" />
+  <a href="https://github.com/antofallea/nexus-ai/releases">
+    <img src="https://img.shields.io/github/v/release/antofallea/nexus-ai?include_prereleases&style=for-the-badge&color=0ea5e9" alt="Latest Release" />
+  </a>
+  <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License" />
+</p>
+
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-antofallea-nexus-ai-080f4e0b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-antofallea-nexus-ai-080f4e0b)
 
-
-[![CI](https://github.com/antofallea/nexus-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/antofallea/nexus-ai/actions/workflows/ci.yml)
-[![Acceptance](https://github.com/antofallea/nexus-ai/actions/workflows/acceptance.yml/badge.svg)](https://github.com/antofallea/nexus-ai/actions/workflows/acceptance.yml)
-[![License](https://img.shields.io/badge/license-MIT-18754c)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-274c42)](pyproject.toml)
-[![Stage](https://img.shields.io/badge/stage-release%20candidate-a46824)](https://github.com/antofallea/nexus-ai/releases)
+<p align="left">
+  <a href="https://github.com/TensorBlock/awesome-mcp-servers/pull/11152">
+    <img src="https://img.shields.io/badge/Listed_In-TensorBlock_Awesome_MCP-7c3aed?style=flat-square&logo=awesomelists&logoColor=white" alt="TensorBlock awesome-mcp-servers" />
+  </a>
+  <a href="https://github.com/abordage/awesome-mcp/pull/476">
+    <img src="https://img.shields.io/badge/Listed_In-abordage_Awesome_MCP-0ea5e9?style=flat-square&logo=awesomelists&logoColor=white" alt="abordage awesome-mcp" />
+  </a>
+  <a href="https://github.com/AIAnytime/Awesome-MCP-Servers/pull/1311">
+    <img src="https://img.shields.io/badge/Listed_In-AIAnytime_Awesome_MCP-00c835?style=flat-square&logo=awesomelists&logoColor=white" alt="AIAnytime Awesome-MCP-Servers" />
+  </a>
+  <a href="https://github.com/Sagargupta16/awesome-mcp-servers/pull/1419">
+    <img src="https://img.shields.io/badge/Listed_In-Sagargupta16_Awesome_MCP-10b981?style=flat-square&logo=awesomelists&logoColor=white" alt="Sagargupta16 awesome-mcp-servers" />
+  </a>
+</p>
 
 **Choose a model and a context budget before spending tokens.** NEXUS compares inference routes on predicted cost, latency, quality and locality. A preflight request explains the choice without invoking a model. An infeasible request returns a rejection.
 
