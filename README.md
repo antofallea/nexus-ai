@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/antofallea/nexus-ai/acceptance.yml?style=for-the-badge&label=Acceptance&logo=githubactions" alt="Acceptance" />
   </a>
   <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/Rust-Constrained_Router-f59e0b?style=for-the-badge&logo=rust&logoColor=black" alt="Rust Router" />
+  <img src="https://img.shields.io/badge/Rust_%2F_C%2B%2B17-Optional_FFI_Kernels-f59e0b?style=for-the-badge&logo=rust&logoColor=black" alt="Optional Rust and C++17 FFI Kernels" />
   <img src="https://img.shields.io/badge/MCP-Stdio_Server-7c3aed?style=for-the-badge" alt="MCP Server" />
   <a href="https://github.com/antofallea/nexus-ai/releases">
     <img src="https://img.shields.io/github/v/release/antofallea/nexus-ai?include_prereleases&style=for-the-badge&color=0ea5e9" alt="Latest Release" />
@@ -91,7 +91,7 @@ Supply the gateway key in the console or via a Bearer header. Keep it private. [
 | --- | --- |
 | Gateway | FastAPI chat completions for text, a Python client, optional gRPC and MCP adapters |
 | CORTEX | Explicit [ChronoWeave](https://github.com/antofallea/ChronoWeave) evidence retrieval, duplicate removal and ranked excerpt packing |
-| Router | A constrained minimum-cost decision in Rust or Python with optional per-task calibration |
+| Router | Constrained minimum-cost route selection in Python with an optional native Rust FFI kernel (`native/select.rs`) and per-task calibration |
 | FORGE | Local PyTorch generation, one resident checkpoint, KV cache estimation and a CUDA memory precheck |
 | SWARM | Optional draft, critique and revision on the chosen model with narrow arithmetic verification |
 | BenchLab | Fit route scores, compare fixed context policies, replay measurements and report rejected requests |
